@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vegas Getaway Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a mixing console. Timeline "meter bridge" across the top, channel strips of faders below, itinerary as a four-track tape log. Single dark theme by choice: Vegas after dark. */
+:root{
+  --bg:#16121b; --panel:#201a27; --panel2:#2a2232; --line:#3b3146; --ink:#f1e9f4; --muted:#a898b2;
+  --neon:#ff4fa3; --bulb:#ffb347; --transit:#5fd4e8; --bar:#b483ff; --nap:#49c9ae; --flight:#7b8cff;
+  --bad:#ff5d5d; --warn:#f5c84c; --good:#4fd68a;
+  --display:"Bungee", "Arial Black", sans-serif;
+  --body:"IBM Plex Sans", system-ui, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:14px;line-height:1.45}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--bulb);outline-offset:2px}
+.wrap{max-width:1400px;margin:0 auto;padding:16px 20px 60px;display:grid;gap:16px}
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+h1{font-family:var(--display);font-weight:400;font-size:28px;margin:0;letter-spacing:.5px;color:var(--neon);text-shadow:0 0 14px rgba(255,79,163,.45)}
+h1 small{display:block;font-family:var(--body);font-size:13px;color:var(--muted);text-shadow:none;letter-spacing:0;margin-top:2px}
+h2{font-family:var(--display);font-weight:400;font-size:13px;letter-spacing:1px;margin:0;color:var(--bulb);text-wrap:balance}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+/* summary tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:2px;align-content:start}
+.tile .k{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted)}
+.tile .v{font-family:var(--mono);font-size:22px;font-weight:600}
+.tile .s{font-size:12px;color:var(--muted)}
+.tile.gauge{grid-template-columns:auto 1fr;align-items:center;gap:10px}
+.pillrow{display:flex;flex-wrap:wrap;gap:6px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:12px;border:1px solid var(--line);background:var(--panel2)}
+.pill.red{border-color:var(--bad);color:var(--bad)}
+.pill.amber{border-color:var(--warn);color:var(--warn)}
+.pill.green{border-color:var(--good);color:var(--good)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:currentColor}
+/* timeline */
+.tl-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{background:transparent;border:0;padding:5px 10px;font-size:12px;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--neon);color:#1a0d14;font-weight:600}
+.tlbox{position:relative;overflow:hidden;border-radius:8px;background:#120e16;border:1px solid var(--line);touch-action:none;user-select:none;cursor:grab}
+.tlbox.drag{cursor:grabbing}
+#tl{display:block;width:100%;height:150px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:8px;border-radius:2px;margin-right:5px;vertical-align:middle}
+/* console */
+.console{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px}
+@media (max-width:1000px){.console{grid-template-columns:1fr}}
+.banks{display:grid;gap:14px;align-content:start}
+.bank{display:grid;gap:10px;align-content:start}
+.bank-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.strips{display:flex;flex-wrap:wrap;gap:8px}
+.strip{flex:1 1 76px;min-width:76px;max-width:110px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 6px;display:grid;justify-items:center;gap:6px}
+.strip label{font-size:11px;text-transform:uppercase;letter-spacing:.6px;text-align:center;color:var(--muted);min-height:28px;display:flex;align-items:center}
+.strip .val{font-family:var(--mono);font-size:12px;color:var(--bulb);min-height:16px;text-align:center}
+.strip .hint{font-size:10px;color:var(--muted);text-align:center;min-height:26px}
+input.fader{writing-mode:vertical-lr;direction:rtl;width:28px;height:120px;margin:0;accent-color:var(--neon);cursor:ns-resize;background:transparent}
+.fader-track{position:relative;display:grid;justify-items:center}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row .lab{font-size:12px;color:var(--muted);min-width:76px}
+.hotels{display:grid;gap:8px}
+.hotel{display:grid;grid-template-columns:auto 96px 1fr auto;gap:10px;align-items:start;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);cursor:pointer;text-align:left;width:100%}
+.hotel[aria-pressed="true"]{border-color:var(--neon);box-shadow:0 0 0 1px var(--neon) inset}
+.hotel .radio{width:14px;height:14px;border-radius:50%;border:2px solid var(--muted);margin-top:3px}
+.hotel[aria-pressed="true"] .radio{border-color:var(--neon);background:var(--neon)}
+.hotel .nm{font-weight:600}
+.hotel .meta{font-size:12px;color:var(--muted)}
+.hotel .price{font-family:var(--mono);font-weight:600;text-align:right}
+.hthumb{width:96px;height:72px;border-radius:6px;object-fit:cover;display:block;border:1px solid var(--line)}
+.hthumb.none{display:grid;place-items:center;background:#241d2c;color:#5d4f6b}
+.hlinks{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-top:5px;font-size:12px}
+.hlinks a{color:var(--transit);text-decoration:none;border-bottom:1px dotted currentColor}
+.hcredit{font-size:10.5px;color:var(--muted)}
+.hcredit a{color:inherit;border:0;text-decoration:underline}
+@media (max-width:520px){.hotel{grid-template-columns:auto 72px 1fr}.hotel .price{grid-column:3}.hthumb{width:72px;height:56px}}
+.badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.badge{font-size:10.5px;padding:1px 6px;border-radius:4px;background:#30273a;color:var(--muted);border:1px solid var(--line)}
+.badge.best{background:var(--bulb);color:#1d1306;border-color:var(--bulb);font-weight:600}
+.badge.clean{color:var(--good);border-color:#2c5a40}
+.badge.smoky{color:var(--warn);border-color:#5a4a20}
+.toggle{display:inline-flex;align-items:center;gap:8px;font-size:13px}
+.toggle input{accent-color:var(--neon);width:16px;height:16px}
+/* banner */
+.banner{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--warn);background:rgba(245,200,76,.08);border-radius:8px;padding:8px 12px}
+.banner.ok{border-color:var(--line);background:var(--panel2)}
+.btn{border:1px solid var(--neon);background:transparent;color:var(--neon);border-radius:6px;padding:5px 12px;font-weight:600;font-size:12.5px}
+.btn.solid{background:var(--neon);color:#1a0d14}
+.btn.ghost{border-color:var(--line);color:var(--ink)}
+/* itinerary */
+.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:1150px){.days{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.days{grid-template-columns:1fr}}
+.day{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;gap:6px;align-content:start}
+.day h3{margin:0 0 2px;font-family:var(--display);font-weight:400;font-size:15px;color:var(--ink);display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+.day h3 span{font-family:var(--body);font-size:12px;color:var(--muted)}
+.leg{font-size:11.5px;color:var(--transit);padding-left:10px;border-left:2px dotted #2f5a63;margin-left:6px}
+.item{position:relative;display:grid;grid-template-columns:62px 1fr auto;gap:6px;padding:7px 8px 7px 10px;border-radius:7px;background:var(--panel2);border:1px solid var(--line)}
+.item::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:3px;border-radius:2px;background:var(--c,var(--muted))}
+.item.focus{outline:2px solid var(--bulb)}
+.item .tm{font-family:var(--mono);font-size:11.5px;color:var(--muted);line-height:1.3}
+.item .ttl{font-weight:600;font-size:13px}
+.item .sub{font-size:11.5px;color:var(--muted)}
+.item .acts{display:flex;flex-direction:column;gap:2px}
+.item .acts button{border:1px solid var(--line);background:transparent;border-radius:4px;width:22px;height:20px;font-size:11px;line-height:1;padding:0;color:var(--muted)}
+.item .acts button:hover{color:var(--ink);border-color:var(--muted)}
+.flag{font-size:11.5px;border-radius:5px;padding:3px 7px;margin-top:4px;display:block}
+.flag.red{background:rgba(255,93,93,.12);color:#ff8f8f;border:1px solid rgba(255,93,93,.45)}
+.flag.amber{background:rgba(245,200,76,.1);color:var(--warn);border:1px solid rgba(245,200,76,.4)}
+.flag.green{background:rgba(79,214,138,.1);color:var(--good);border:1px solid rgba(79,214,138,.4)}
+.item.has-red{border-color:rgba(255,93,93,.6)}
+.unlock{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+/* pool */
+.pool{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.pcard{position:relative;overflow:hidden;background:var(--panel2);border:1px solid var(--line);border-radius:10px;min-height:320px;display:flex;align-items:flex-end;isolation:isolate}
+.pcard .art{position:absolute;left:0;top:0;width:100%;height:100%;z-index:-2;transition:opacity .25s ease,filter .25s ease}
+.pcard .veil{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(22,18,27,0) 40%,rgba(22,18,27,.35) 100%);transition:background .25s ease}
+.pcard .body{padding:10px 11px;display:grid;gap:4px;width:100%;background:linear-gradient(180deg,rgba(22,18,27,0) 0,rgba(22,18,27,.86) 26px,rgba(22,18,27,.94) 100%);padding-top:30px}
+.pcard .info,.pcard .tagline{transition:color .25s ease}
+.pcard:hover .art,.pcard:focus-within .art{opacity:.28;filter:saturate(.6) blur(1px)}
+.pcard:hover .veil,.pcard:focus-within .veil{background:rgba(22,18,27,.55)}
+.pcard:hover .info,.pcard:focus-within .info,.pcard:hover .tagline,.pcard:focus-within .tagline{color:var(--ink)}
+.pcard .links{display:flex;gap:10px;font-size:12px}
+img.art{object-fit:cover}
+.pcard .credit{font-size:10.5px;color:var(--muted);opacity:.8}
+.pcard .credit a{color:inherit}
+.pcard .links a{color:var(--transit);text-decoration:none;border-bottom:1px dotted currentColor}
+.pcard .links a:hover{color:var(--ink)}
+.pcard .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.pcard .nm{font-weight:600}
+.pcard .info{font-size:12px;color:var(--muted)}
+.pcard .adds{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.pcard .adds button{border:1px solid var(--line);background:transparent;border-radius:4px;padding:1px 7px;font-size:11.5px}
+.pcard .adds button:hover{border-color:var(--neon);color:var(--neon)}
+.pcard.inplan .nm{opacity:.85}
+.pcard.inplan::after{content:"IN PLAN";position:absolute;top:8px;left:8px;font-family:var(--display);font-size:10px;padding:2px 6px;border-radius:4px;background:var(--neon);color:#1a0d14}
+.bars{display:flex;gap:2px;align-items:flex-end;height:14px}
+.bars b{width:5px;background:var(--neon);border-radius:1px;display:block}
+.tagline{display:flex;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+details summary{cursor:pointer;color:var(--muted)}
+.notes{font-size:12.5px;color:var(--muted);display:grid;gap:4px;max-width:900px}
+.notes li{margin:0}
+footer{font-size:12px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Vegas Getaway Console<small>Josh &amp; Meg (+ another couple?) · GRR → LAS · a weekend of the weird, the haunted and the neon</small></h1>
+    <div class="pillrow" id="flagPills"></div>
+  </header>
+
+  <section class="tiles" id="tiles" aria-label="Trip summary"></section>
+
+  <section class="panel" aria-label="Timeline">
+    <div class="tl-head">
+      <h2>Timeline · Friday departure to Monday home</h2>
+      <div class="row">
+        <div class="seg" id="dayJump" role="group" aria-label="Jump to day"></div>
+        <div class="seg" role="group" aria-label="Zoom">
+          <button id="zoomOut" aria-label="Zoom out">−</button>
+          <button id="zoomIn" aria-label="Zoom in">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="tlbox" id="tlbox"><svg id="tl" role="img" aria-label="Trip timeline"></svg></div>
+    <div class="legend">
+      <span><i style="background:var(--flight)"></i>Flight</span>
+      <span><i style="background:var(--neon)"></i>Weird / creepy / museum</span>
+      <span><i style="background:var(--bar)"></i>Bars &amp; shows</span>
+      <span><i style="background:var(--bulb)"></i>Meals</span>
+      <span><i style="background:var(--nap)"></i>Nap</span>
+      <span><i style="background:var(--transit)"></i>Getting there</span>
+      <span><i style="background:#3a3046"></i>Sleep / open time</span>
+      <span>Scroll or pinch to zoom, drag to pan. Dashed line = sunset.</span>
+    </div>
+  </section>
+
+  <div id="banner"></div>
+
+  <section class="console">
+    <div class="banks">
+      <div class="panel bank">
+        <div class="bank-head"><h2>Vibe mix</h2><span class="muted" style="font-size:12px">What the auto-planner reaches for</span></div>
+        <div class="strips" id="vibeBank"></div>
+      </div>
+      <div class="panel bank">
+        <div class="bank-head"><h2>Pace, sleep &amp; naps</h2><span class="muted" style="font-size:12px">Yes, the nap fader is real</span></div>
+        <div class="strips" id="paceBank"></div>
+      </div>
+    </div>
+    <div class="banks">
+      <div class="panel bank">
+        <div class="bank-head">
+          <h2>Home base</h2>
+          <div class="seg" id="areaSeg" role="group" aria-label="Area">
+            <button data-area="strip">Strip</button><button data-area="dt">Downtown / Arts</button>
+          </div>
+        </div>
+        <div class="strips" id="hotelBank"></div>
+        <div class="hotels" id="hotelList"></div>
+      </div>
+      <div class="panel bank">
+        <div class="bank-head"><h2>Trip</h2></div>
+        <div class="row"><span class="lab">Weekend</span><div class="seg" id="dateSeg" role="group" aria-label="Weekend"></div></div>
+        <div class="row"><span class="lab">Fly out Fri</span><div class="seg" id="outSeg" role="group" aria-label="Outbound flight"></div></div>
+        <div class="row"><span class="lab">Fly home Mon</span><div class="seg" id="backSeg" role="group" aria-label="Return flight"></div></div>
+        <div class="row"><span class="lab">Bags each</span><div class="seg" id="bagSeg" role="group" aria-label="Bags per person"><button data-bag="none">Backpack only</button><button data-bag="carry">Carry-on</button><button data-bag="checked">Carry-on + checked</button></div></div>
+        <div class="row"><span class="lab">Fares</span><div class="seg" id="fareSeg" role="group" aria-label="Fare level"><button data-fare="0.8">Snag a deal</button><button data-fare="1">Typical</button><button data-fare="1.5">Book late</button></div></div>
+        <div class="muted" id="flightNote" style="font-size:12px"></div>
+        <div class="row"><span class="lab">Group</span><div class="seg" id="groupSeg" role="group" aria-label="Group size"><button data-g="2">Just us</button><button data-g="4">Two couples</button></div></div>
+        <div class="row"><span class="lab">Wheels</span><label class="toggle"><input type="checkbox" id="carToggle"> Rent a car (unlocks Red Rock + Seven Magic Mountains)</label></div>
+        <div class="row"><span class="lab">Planner</span><label class="toggle"><input type="checkbox" id="autoToggle" checked> Rebuild when vibe/pace faders move</label></div>
+        <div class="muted" id="dateNote" style="font-size:12px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Itinerary" style="display:grid;gap:10px">
+    <div class="bank-head"><h2>Itinerary</h2><div class="row"><button class="btn ghost" id="rebuildBtn">Rebuild from faders</button></div></div>
+    <div id="unlocks"></div>
+    <div class="days" id="days"></div>
+  </section>
+
+  <section class="panel" aria-label="All places" style="display:grid;gap:10px">
+    <div class="bank-head"><h2>The pool · everything the planner can use</h2><span class="muted" style="font-size:12px">Hover a card to read it. Add any stop to a day; times are re-checked as soon as it lands. Photos are Creative Commons from Wikimedia Commons, credited on each card; places without a usable free photo get an original illustration.</span></div>
+    <div class="pool" id="pool"></div>
+  </section>
+
+  <section class="panel">
+    <details>
+      <summary>Things to confirm before booking, and what's left out on purpose</summary>
+      <ul class="notes">
+        <li>Universal Horror Unleashed has been running Thursday to Sunday only, so Monday is out. Evening hours here are approximate. Its Krampus &amp; Kin overlay was announced for November through January as a final run; Gemini's note said it ends Jan 10, so confirm.</li>
+        <li>Sphere: The Wizard of Oz has listings into late January 2027, but Rocky Horror Picture Show is expected to debut sometime in January. Check which one is playing your weekend. Rocky Horror at Sphere would be on-theme.</li>
+        <li>Flight times are typical slots for the two nonstop carriers (Allegiant and Southwest), not a schedule. Allegiant doesn't fly every day.</li>
+        <li>Flight prices: Allegiant one-ways for late January 2027 were showing from about $83–$100, and Southwest one-ways from about $205 (range $195–$609). Google Flights showed a $208 nonstop Allegiant round trip on Jan 23–24. Allegiant adds a ~$22 per-segment booking charge and charges for carry-ons (cheapest when added at booking, $75 at the airport). Southwest's checked-bag fee here is an estimate. MLK and CES weekends are scaled up.</li>
+        <li>The ENGLiSH Hotel no longer has its on-site restaurant: The Pepper Club closed around the start of 2026 and its replacement, KJ's Social, closed this fall. Gemini's "standout on-site restaurant" is out of date. Dinner from there means a short ride.</li>
+        <li>NoMad Las Vegas is now The Reserve at Park MGM. It's still the Strip's smoke-free casino resort.</li>
+        <li>Left out: the Burlesque Hall of Fame (closed July 2025), Nevada National Security Site tours (canceled through 2026).</li>
+        <li>Hotel prices, ride fares and most drive times are estimates for planning, not quotes. Rideshare times include a pickup wait and the walk out of the big resorts, which on the Strip can take 10+ minutes.</li>
+      </ul>
+    </details>
+  </section>
+  <footer>Hours and prices gathered Nov 18, 2026 from venue sites and travel guides; check each venue before you buy tickets.</footer>
+</div>
+
+<script>
+"use strict";
+/* ---------- helpers ---------- */
+const DAY = 1440;
+const H = s => { const [h, m] = s.split(":").map(Number); return h * 60 + m; };
+const DOW = [5, 6, 0, 1]; // Fri Sat Sun Mon
+const DAYNAMES = ["Fri", "Sat", "Sun", "Mon"];
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+function fmt(t) { // minutes (may exceed a day) -> clock
+  let m = ((Math.round(t) % DAY) + DAY) % DAY, h = Math.floor(m / 60), mm = m % 60;
+  const ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12;
+  return h + ":" + String(mm).padStart(2, "0") + " " + ap;
+}
+function fmtShort(t) { return fmt(t).replace(":00 ", " ").replace(" AM", "a").replace(" PM", "p"); }
+function dur(m) { m = Math.round(m); const h = Math.floor(m / 60), r = m % 60; return h ? (r ? `${h}h ${r}m` : `${h}h`) : `${r}m`; }
+function miles(a, b) {
+  const R = 3958.8, toR = x => x * Math.PI / 180;
+  const dLat = toR(b.lat - a.lat), dLng = toR(b.lng - a.lng);
+  const s = Math.sin(dLat / 2) ** 2 + Math.cos(toR(a.lat)) * Math.cos(toR(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(s));
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+/* ---------- data ---------- */
+const AIRPORT = { id: "las", name: "Harry Reid Airport", lat: 36.0840, lng: -115.1537, area: "south", exit: 4 };
+
+const HOTELS = [
+  { id: "vdara", name: "Vdara Hotel & Spa", area: "strip", lat: 36.1095, lng: -115.1773, rate: 210, fee: 50, smoke: 1, quiet: 9, gaming: false, exit: 4,
+    note: "All-suite, no casino, no smoke. Kitchenettes; two-bedroom suites could share a living room with the other couple." },
+  { id: "reserve", name: "The Reserve at Park MGM", area: "strip", lat: 36.1024, lng: -115.1745, rate: 250, fee: 50, smoke: 0, quiet: 6, gaming: true, exit: 7,
+    note: "Formerly NoMad. Sits atop Park MGM, the Strip's smoke-free casino resort, so even the casino walk is clean air." },
+  { id: "cosmo", name: "The Cosmopolitan", area: "strip", lat: 36.1097, lng: -115.1740, rate: 340, fee: 55, smoke: 7, quiet: 3, gaming: true, exit: 8,
+    note: "Hidden bars (Ghost Donkey mezcal bar and others) and terrace suites. Smoking allowed on the casino floor you'll cross often." },
+  { id: "waldorf", name: "Waldorf Astoria", area: "strip", lat: 36.1066, lng: -115.1744, rate: 390, fee: 50, smoke: 0, quiet: 9, gaming: false, exit: 4,
+    note: "Non-gaming tower, 23rd-floor SkyBar. Quietest luxury option mid-Strip." },
+  { id: "fourseasons", name: "Four Seasons", area: "strip", lat: 36.0915, lng: -115.1760, rate: 430, fee: 50, smoke: 2, quiet: 10, gaming: false, exit: 5,
+    note: "Private entrance and pool atop Mandalay Bay. South end: closest to the Pinball Hall of Fame, farthest from downtown." },
+  { id: "circa", name: "Circa Resort", area: "dt", lat: 36.1717, lng: -115.1465, rate: 260, fee: 45, smoke: 7, quiet: 4, gaming: true, exit: 5,
+    note: "Adults-only (21+) on Fremont. Gemini says Stadium Swim stays heated in January. Casino floor is smoky." },
+  { id: "english", name: "The ENGLiSH Hotel", area: "dt", lat: 36.1611, lng: -115.1520, rate: 180, fee: 0, smoke: 0, quiet: 8, gaming: false, exit: 2,
+    note: "74-room adults-only boutique in the Arts District, smoke-free, no resort fee. Its restaurant has closed; plan dinners out." },
+  { id: "dtgrand", name: "Downtown Grand", area: "dt", lat: 36.1721, lng: -115.1406, rate: 120, fee: 35, smoke: 6, quiet: 4, gaming: true, exit: 4,
+    note: "Budget pick a block from the Mob Museum and the ghost-tour meetup. Casino on site." }
+];
+
+const OPEN = (o, c) => [[H(o), H(c)]];
+const ALL = rng => () => rng;
+// hours: function(dow) -> array of [open, close] minute-of-day (close may pass 24:00)
+const PLACES = [
+  { id: "haunted", name: "Zak Bagans' The Haunted Museum", kind: "act", area: "dt", lat: 36.1590, lng: -115.1462, dur: 120, cost: 54,
+    tags: { scare: 10, weird: 8, history: 5 }, smoke: 0, lastEntry: H("18:00"),
+    hours: d => d === 2 ? [] : OPEN("10:00", "20:00"), book: true,
+    info: "Wed–Mon 10–8, closed Tue · guided tour ~1.5–2 hr · $54 · timed tickets sell out" },
+  { id: "horror", name: "Universal Horror Unleashed", kind: "act", area: "north", lat: 36.1311, lng: -115.1817, dur: 180, cost: 59,
+    tags: { scare: 10, weird: 6, night: 5 }, smoke: 0, verify: true,
+    hours: d => [4, 5, 6, 0].includes(d) ? OPEN("16:00", "22:30") : [], book: true, exit: 5,
+    info: "Thu–Sun only, ~4–10:30 PM (confirm) · 4 haunted houses + themed bars · AREA15 · Krampus overlay may still run" },
+  { id: "omega", name: "Meow Wolf's Omega Mart", kind: "act", area: "north", lat: 36.1313, lng: -115.1815, dur: 150, cost: 59,
+    tags: { weird: 10, scare: 2 }, smoke: 0, verify: true,
+    hours: d => [5, 6].includes(d) ? OPEN("10:00", "23:00") : OPEN("11:00", "22:00"), book: true, exit: 5,
+    info: "Surreal portal-filled grocery store · plan 2+ hr · from ~$59 · hours vary by day" },
+  { id: "area15", name: "AREA15 wander + Wink World", kind: "act", area: "north", lat: 36.1312, lng: -115.1816, dur: 60, cost: 15,
+    tags: { weird: 7, night: 5 }, smoke: 0, hours: ALL(OPEN("11:30", "24:00")), exit: 5,
+    info: "Free to enter · Wink World black-light neon walk-through ~$12 · bars and installations" },
+  { id: "mob", name: "The Mob Museum", kind: "act", area: "dt", lat: 36.1728, lng: -115.1412, dur: 150, cost: 35,
+    tags: { history: 10, scare: 3, weird: 3 }, smoke: 0, lastEntry: H("19:30"), hours: ALL(OPEN("09:00", "21:00")), book: true,
+    info: "Daily 9–9 · ~$35, includes the Underground speakeasy · off-peak discount before 11 AM / after 5 PM" },
+  { id: "underground", name: "The Underground (Mob Museum speakeasy)", kind: "bar", area: "dt", lat: 36.1729, lng: -115.1411, dur: 60, cost: 22,
+    tags: { night: 8, history: 6, food: 3 }, smoke: 0,
+    hours: d => [5, 6].includes(d) ? OPEN("11:00", "24:00") : OPEN("11:00", "23:00"),
+    info: "Prohibition-era bar + distillery in the basement · 21+ · in with a museum ticket or the weekly password" },
+  { id: "neon", name: "The Neon Museum (evening)", kind: "act", area: "dt", lat: 36.1770, lng: -115.1352, dur: 60, cost: 35,
+    tags: { history: 7, weird: 7, night: 3 }, smoke: 0, afterDark: true, hours: ALL(OPEN("15:00", "23:00")), book: true,
+    info: "Winter hours 3–11 PM · ~45 min · best once the signs light up after sunset" },
+  { id: "tussauds", name: "Madame Tussauds (wax museum)", kind: "act", area: "strip", lat: 36.1218, lng: -115.1695, dur: 90, cost: 40,
+    tags: { weird: 7, scare: 2 }, smoke: 3, lastEntry: H("19:45"), hours: ALL(OPEN("10:00", "20:00")), exit: 8,
+    info: "At the Venetian · 10–8, last entry 7:45 · ~$30–44 · uncanny wax celebrities" },
+  { id: "realbodies", name: "REAL BODIES at Horseshoe", kind: "act", area: "strip", lat: 36.1136, lng: -115.1716, dur: 75, cost: 30,
+    tags: { scare: 5, weird: 8, history: 3 }, smoke: 6,
+    hours: d => [5, 6, 0, 1].includes(d) ? OPEN("11:00", "19:30") : OPEN("11:00", "18:30"), exit: 8,
+    info: "Preserved human specimens, lower level of Horseshoe · Fri–Mon 11–7:30 · ~$30 · walk through a casino" },
+  { id: "pinball", name: "Pinball Hall of Fame", kind: "act", area: "south", lat: 36.0710, lng: -115.1719, dur: 90, cost: 20,
+    tags: { arcade: 10, weird: 4, history: 3 }, smoke: 0,
+    hours: d => [5, 6].includes(d) ? OPEN("10:00", "22:00") : OPEN("10:00", "21:00"),
+    info: "Free entry, hundreds of playable machines, many still a quarter · across from the Welcome sign" },
+  { id: "atomic", name: "Atomic Museum (National Atomic Testing)", kind: "act", area: "east", lat: 36.1147, lng: -115.1489, dur: 100, cost: 29,
+    tags: { history: 9, weird: 6, scare: 2 }, smoke: 0, hours: ALL(OPEN("10:00", "17:00")),
+    info: "$29 · Ground Zero Theater blast simulation, alien and Miss Atomic Bomb kitsch · hours listed 9–5 or 10–6; planner uses 10–5" },
+  { id: "ghosttour", name: "Shadows of Sin City ghost tour", kind: "act", area: "dt", lat: 36.1727, lng: -115.1418, dur: 90, cost: 30,
+    tags: { scare: 7, history: 7, night: 4 }, smoke: 2, starts: () => [H("21:00")], book: true,
+    info: "Adults-only (16+) walking tour, nightly 9 PM, 90 min, ~1 mile · meets near the Mob Museum" },
+  { id: "flashlight", name: "Haunted Museum late-night flashlight tour", kind: "act", area: "dt", lat: 36.1590, lng: -115.1462, dur: 150, cost: 204,
+    tags: { scare: 10, weird: 7 }, smoke: 0, starts: d => [5, 6].includes(d) ? [H("22:00")] : [], book: true,
+    info: "Fri–Sat 10 PM · ~$204 per person · the deep end" },
+  { id: "sphere", name: "Sphere show (Wizard of Oz or Rocky Horror)", kind: "show", area: "strip", lat: 36.1208, lng: -115.1617, dur: 130, cost: 160,
+    tags: { weird: 6, night: 4 }, smoke: 0, verify: true, starts: () => [H("14:00"), H("17:00"), H("20:00")], book: true, exit: 12,
+    info: "Wizard of Oz listed into late Jan at 2/5/8 PM from ~$155 · Rocky Horror expected to debut in January · check what's playing" },
+  { id: "absinthe", name: "Absinthe at Caesars", kind: "show", area: "strip", lat: 36.1162, lng: -115.1749, dur: 100, cost: 190,
+    tags: { night: 9, weird: 6 }, smoke: 5, starts: d => [5, 6].includes(d) ? [H("19:00"), H("21:00"), H("23:00")] : [H("19:00"), H("21:00")], book: true, exit: 8,
+    info: "Raunchy acrobatic circus in a tent, 18+, 80 min · Sun–Thu 7 & 9, Fri–Sat 7, 9 & 11 · ~$150–230" },
+  { id: "goldentiki", name: "The Golden Tiki", kind: "bar", area: "west", lat: 36.1265, lng: -115.1934, dur: 90, cost: 40,
+    tags: { night: 9, weird: 8, scare: 3, food: 3 }, smoke: 2, hours: ALL([[0, 2 * DAY]]),
+    info: "24 hours · Chinatown · shrunken heads, a cursing animatronic skeleton, rum Dole Whip · reserve on Resy" },
+  { id: "frankies", name: "Frankie's Tiki Room", kind: "bar", area: "west", lat: 36.1590, lng: -115.1690, dur: 60, cost: 28,
+    tags: { night: 8, weird: 5, history: 3 }, smoke: 6, hours: ALL([[0, 2 * DAY]]),
+    info: "24 hours · drinks rated in skulls · bar-top video poker, so expect smokers" },
+  { id: "velveteen", name: "Velveteen Rabbit", kind: "bar", area: "arts", lat: 36.1580, lng: -115.1530, dur: 75, cost: 32,
+    tags: { night: 9, weird: 3 }, smoke: 1,
+    hours: d => d === 0 ? OPEN("17:00", "24:00") : [4, 5, 6].includes(d) ? OPEN("17:00", "26:00") : OPEN("17:00", "25:00"),
+    info: "Arts District craft cocktails, seasonal menu, vintage furniture, pink patio · opens 5 PM" },
+  { id: "atomicliq", name: "Atomic Liquors", kind: "bar", area: "dt", lat: 36.1688, lng: -115.1367, dur: 60, cost: 25,
+    tags: { night: 7, history: 7 }, smoke: 3, verify: true, hours: ALL(OPEN("12:00", "26:00")),
+    info: "Oldest freestanding bar in town (since 1952), Fremont East · hours assumed noon–2 AM" },
+  { id: "fremont", name: "Fremont Street canopy at night", kind: "act", area: "dt", lat: 36.1707, lng: -115.1440, dur: 60, cost: 0,
+    tags: { night: 6, weird: 6, history: 3 }, smoke: 6, afterDark: true, hours: ALL(OPEN("17:00", "26:00")),
+    info: "Free · canopy light shows, zip line overhead, street performers · crowded and smoky" },
+  { id: "ghostdonkey", name: "Ghost Donkey (hidden mezcal bar)", kind: "bar", area: "strip", lat: 36.1097, lng: -115.1740, dur: 60, cost: 30,
+    tags: { night: 8, weird: 4 }, smoke: 4, verify: true, hours: ALL(OPEN("17:00", "26:00")), exit: 8,
+    info: "Behind an unmarked door in the Cosmopolitan · hours assumed 5 PM–2 AM" },
+  { id: "peppermill", name: "Peppermill Fireside Lounge", kind: "meal", area: "north", lat: 36.1349, lng: -115.1626, dur: 75, cost: 45,
+    tags: { food: 6, night: 6, weird: 5, history: 5 }, smoke: 0,
+    hours: d => [4, 5, 6, 0].includes(d) ? [[0, 2 * DAY]] : OPEN("07:00", "26:00"),
+    info: "1972 neon diner + fire-pit lounge, giant drinks · 24 hr Thu–Sun · walk-in" },
+  { id: "esthers", name: "Esther's Kitchen", kind: "meal", area: "arts", lat: 36.1594, lng: -115.1528, dur: 95, cost: 65,
+    tags: { food: 10, night: 3 }, smoke: 0, hours: ALL([[H("11:00"), H("15:00")], [H("17:00"), H("23:00")]]), book: true,
+    info: "Arts District Italian from chef James Trees · lunch 11–3, dinner 5–11 · book a table for four" },
+  { id: "herbsrye", name: "Herbs & Rye", kind: "meal", area: "west", lat: 36.1442, lng: -115.1925, dur: 105, cost: 80,
+    tags: { food: 8, night: 9, history: 3 }, smoke: 0, verify: true, hours: ALL(OPEN("17:00", "24:00")), book: true,
+    info: "Award-winning bartenders' bar + steakhouse, era-sorted classic cocktails · hours assumed 5 PM–midnight" },
+  { id: "redrock", name: "Red Rock Canyon scenic drive", kind: "act", area: "far", lat: 36.1610, lng: -115.4290, dur: 180, cost: 12, car: true,
+    tags: { chill: 9, weird: 2 }, smoke: 0, hours: ALL(OPEN("08:00", "17:00")), book: true,
+    info: "Nov–Feb 6 AM–5 PM · timed-entry reservation needed 8–5 · $20 per car · rental car only" },
+  { id: "sevenmagic", name: "Seven Magic Mountains", kind: "act", area: "far", lat: 35.8383, lng: -115.2715, dur: 60, cost: 0, car: true,
+    tags: { weird: 8, chill: 5 }, smoke: 0, hours: ALL(OPEN("07:00", "17:00")),
+    info: "Day-glo stacked boulders in the desert, ~25 min south · daylight only · rental car only" }
+];
+const PBY = Object.fromEntries(PLACES.map(p => [p.id, p]));
+
+const DATES = [
+  { id: "jan8", fri: 8, label: "Jan 8–11", mult: 2.1, crowd: "CES tail", note: "CES wraps Sat Jan 9. Friday-night rates and crowds are at their worst. Only pick this if dates are locked.", warn: true },
+  { id: "jan15", fri: 15, label: "Jan 15–18", mult: 1.25, crowd: "MLK weekend", note: "Monday Jan 18 is MLK Day: a free day off for most, with busier attractions and pricier rooms." },
+  { id: "jan22", fri: 22, label: "Jan 22–25", mult: 1.0, crowd: "Quiet", note: "Quietest and cheapest of the four. Expect highs around 57–61°F and evenings around 40°F." },
+  { id: "jan29", fri: 29, label: "Jan 29–Feb 1", mult: 1.05, crowd: "Quiet", note: "Quiet, with slightly later sunsets. Sphere's January lineup may have changed by then." }
+];
+// Vegas local (PT) times. GRR is 3 hours ahead.
+const OUT = [
+  { id: "am", label: "Morning", air: "sw", dep: H("07:00") - 180, arr: H("08:20"), note: "Southwest-style, leave GRR ~7:00 AM ET" },
+  { id: "mid", label: "Midday", air: "g4", dep: H("12:20") - 180, arr: H("13:30"), note: "Allegiant-style 12:20 PM ET" },
+  { id: "pm", label: "Evening", air: "sw", dep: H("17:30") - 180, arr: H("19:50"), note: "Southwest-style, leave GRR ~5:30 PM ET" }
+];
+const BACK = [
+  { id: "dawn", label: "Dawn", air: "g4", dep: H("06:45"), note: "Allegiant-style 6:45 AM, home ~1:35 PM ET" },
+  { id: "noon", label: "Midday", air: "sw", dep: H("12:30"), note: "Southwest-style, home ~7:20 PM ET" },
+  { id: "aft", label: "Afternoon", air: "g4", dep: H("15:45"), note: "Allegiant-style 3:45 PM, home ~10:30 PM ET" }
+];
+// One-way base fares per person, late-January sightings (Nov 2026). Allegiant adds a ~$22/segment booking charge.
+const AIRLINES = {
+  g4: { name: "Allegiant", base: 100, fee: 22, carry: 25, checked: 35 },
+  sw: { name: "Southwest", base: 205, fee: 0, carry: 0, checked: 35 }
+};
+const FARE_DATE = { jan8: 1.6, jan15: 1.35, jan22: 1.0, jan29: 1.0 };
+function legCost(leg, which) {
+  const a = AIRLINES[leg.air];
+  const fare = Math.round(a.base * FARE_DATE[S.date] * S.fareLevel);
+  const bag = S.bags === "carry" ? a.carry : S.bags === "checked" ? a.checked + a.carry : 0;
+  return { fare, fee: a.fee, bag, total: fare + a.fee + bag, air: a.name };
+}
+function flightCostPP() { const o = legCost(outObj()), b = legCost(backObj()); return { o, b, total: o.total + b.total }; }
+const FLIGHT_MIN = 260; // GRR->LAS ~4h20; LAS->GRR ~3h40
+const BACK_MIN = 220;
+
+const VIBES = [
+  { k: "scare", label: "Scare", hint: "jump scares, haunts" },
+  { k: "weird", label: "Weird art", hint: "surreal, uncanny" },
+  { k: "history", label: "Dark history", hint: "mob, atomic, neon" },
+  { k: "night", label: "Cocktails", hint: "tiki, speakeasy, shows" },
+  { k: "food", label: "Food", hint: "destination dinners" },
+  { k: "arcade", label: "Pinball", hint: "quarters &amp; flippers" }
+];
+
+/* ---------- state ---------- */
+const S = {
+  vibe: { scare: 75, weird: 90, history: 60, night: 70, food: 55, arcade: 45, chill: 20 },
+  pace: 55, wake: H("08:30"), curfew: H("23:30"), napLen: 45, napAt: H("15:00"),
+  budget: 1800, maxRate: 300, smokeTol: 25, quietPref: 70,
+  bags: "carry", fareLevel: 1.0, area: "strip", hotel: "vdara", date: "jan22", out: "mid", back: "aft", group: 4, car: false, auto: true,
+  seq: null, base: null, prevHotel: null, notice: null, focus: null
+};
+const hotel = () => HOTELS.find(h => h.id === S.hotel);
+const dateObj = () => DATES.find(d => d.id === S.date);
+const outObj = () => OUT.find(o => o.id === S.out);
+const backObj = () => BACK.find(o => o.id === S.back);
+function sunset(dayIdx) { // approx Las Vegas sunset, minutes of day
+  const jd = dateObj().fri + dayIdx; // Jan day number (may exceed 31 -> Feb)
+  return H("16:52") + (jd - 15) * 0.6;
+}
+
+/* ---------- travel model ---------- */
+function travel(a, b, tAbs) {
+  if (!a || !b || (a.lat === b.lat && a.lng === b.lng)) return { min: 0, mode: "here", fare: 0, mi: 0 };
+  const mi = miles(a, b), road = mi * 1.32;
+  const md = ((tAbs % DAY) + DAY) % DAY, day = Math.floor(tAbs / DAY);
+  const stripy = a.area === "strip" || b.area === "strip";
+  const rush = stripy && (day === 0 || day === 1) && md >= H("16:30") && md <= H("23:30");
+  const traffic = rush ? 1.4 : stripy ? 1.15 : 1.0;
+  const exitA = a.exit ?? 3;
+  if (mi < 0.45) {
+    const w = Math.round(mi * 24 + (stripy ? 5 : 1));
+    return { min: Math.max(3, w), mode: "walk", fare: 0, mi };
+  }
+  if (S.car) {
+    const m = Math.round(4 + road * 2.1 * traffic + (b.area === "strip" ? 8 : 3));
+    return { min: m, mode: "drive", fare: 0, mi };
+  }
+  const m = Math.round(6 + exitA + road * 2.3 * traffic);
+  const fare = Math.round(7 + road * 2.0 * (rush ? 1.35 : 1));
+  return { min: m, mode: "ride", fare, mi };
+}
+const modeWord = m => ({ walk: "walk", drive: "drive", ride: "rideshare", here: "same place" }[m]);
+
+/* ---------- scoring ---------- */
+function interest(p) {
+  const w = S.vibe; let num = 0, den = 0;
+  for (const k of ["scare", "weird", "history", "night", "food", "arcade", "chill"]) {
+    const wk = w[k] || 0; den += wk; num += (p.tags[k] || 0) * wk;
+  }
+  // a place is judged by its best-matching dimension as much as the average
+  let best = 0;
+  for (const k in p.tags) best = Math.max(best, (p.tags[k] || 0) * ((w[k] || 0) / 100));
+  return den ? 0.45 * (num / den) * 2.2 + 0.55 * best : 0; // ~0..10
+}
+const paceCfg = () => {
+  const p = S.pace;
+  return { buffer: Math.round(30 - p * 0.25), maxActs: p < 30 ? 3 : p < 60 ? 4 : p < 85 ? 5 : 6, minScore: 4.2 - p * 0.028 };
+};
+
+/* ---------- day frame ---------- */
+function frame(d) {
+  const h = hotel(), o = outObj(), b = backObj();
+  if (d === 0) return { start: o.arr + 30, startLoc: AIRPORT, end: DAY + S.curfew - (S.curfew < H("05:00") ? 0 : DAY) };
+  const base = d * DAY;
+  const end = S.curfew < H("05:00") ? base + DAY + S.curfew : base + S.curfew;
+  if (d === 3) {
+    const toAir = travel(h, AIRPORT, base + b.dep - 120).min;
+    const leave = base + b.dep - 90 - toAir; // leave hotel
+    return { start: Math.min(base + S.wake, leave - 40), startLoc: h, end: leave - 25, leave, toAir };
+  }
+  return { start: base + S.wake, startLoc: h, end };
+}
+function curfewAbs(d) { const f = frame(d); return f.end; }
+
+/* ---------- simulation of one step ---------- */
+function placeFor(item, loc) {
+  if (item.k === "act") return PBY[item.id];
+  if (item.k === "nap" || item.k === "checkin" || item.k === "breakfast") return hotel();
+  return loc; // lunch, dinner, free: wherever you are
+}
+function step(t, loc, item, d, buf) {
+  const dow = DOW[d];
+  const dest = placeFor(item, loc);
+  const tr = travel(loc, dest, t);
+  let arrive = t + (tr.min ? tr.min + buf : 0);
+  const base = d * DAY;
+  const res = { item, dest, tr, arrive, start: arrive, end: arrive, wait: 0, problems: [], notes: [] };
+  if (item.k === "act") {
+    const p = PBY[item.id];
+    if (p.starts) {
+      const st = p.starts(dow).map(s => base + s);
+      if (!st.length) { res.problems.push(`${p.name.split(" (")[0]} doesn't run on ${DAYNAMES[d]}s`); res.start = arrive; }
+      else {
+        const nx = st.find(s => s >= arrive - 2);
+        if (nx === undefined) { res.problems.push(`Arrives ${fmt(arrive)}, after the last start (${fmt(st[st.length - 1])})`); res.start = arrive; }
+        else res.start = nx;
+      }
+      res.end = res.start + p.dur;
+    } else {
+      const hrs = p.hours(dow).map(([o, c]) => [base + o, base + c]);
+      if (!hrs.length) { res.problems.push(`Closed on ${DAYNAMES[d]}s`); res.end = arrive + p.dur; }
+      else {
+        const lastIn = iv => p.lastEntry ? Math.min(base + p.lastEntry, iv[1] - p.dur) : iv[1] - Math.min(p.dur, 45);
+        let iv = hrs.find(iv => arrive <= lastIn(iv));
+        if (!iv) {
+          const lastIv = hrs[hrs.length - 1];
+          res.problems.push(`Arrives ${fmt(arrive)}, last entry ~${fmt(lastIn(lastIv))} (closes ${fmt(lastIv[1])})`);
+          res.start = arrive;
+        } else res.start = Math.max(arrive, iv[0]);
+        res.end = res.start + p.dur;
+        if (iv && res.end > iv[1]) res.end = iv[1];
+      }
+      if (p.afterDark && res.start < base + sunset(d) + 5) res.notes.push({ sev: "amber", text: `Before sunset (${fmt(sunset(d))}); the neon reads better after dark` });
+    }
+    if (p.car && !S.car) res.problems.push("Needs the rental car");
+  } else if (item.k === "lunch") { res.end = arrive + 60; }
+  else if (item.k === "dinner") { res.end = arrive + 80; }
+  else if (item.k === "breakfast") { res.end = arrive + 45; }
+  else if (item.k === "checkin") { res.end = arrive + 25; }
+  else if (item.k === "nap") { res.end = arrive + S.napLen + 15; }
+  else if (item.k === "free") { res.end = arrive + (item.dur || 45); }
+  res.wait = Math.max(0, res.start - arrive);
+  if (res.wait > 50) res.notes.push({ sev: "amber", text: `${dur(res.wait)} of waiting for the doors / start time` });
+  return res;
+}
+
+/* ---------- retime a whole plan (shared by builder and hotel switch) ---------- */
+function simulate(seq) {
+  const out = { days: [], flags: [], spend: { act: 0, food: 0, ride: 0 }, rideMin: 0, sleep: 0, nap: 0, interestSum: 0, interestN: 0, smoke: 0, smokeMin: 0 };
+  const h = hotel(), cfg = paceCfg();
+  let prevBack = null;
+  for (let d = 0; d < 4; d++) {
+    const f = frame(d);
+    const blocks = [];
+    let t = f.start, loc = f.startLoc;
+    if (d === 0) {
+      const o = outObj();
+      blocks.push({ t0: o.dep, t1: o.arr, type: "flight", label: "GRR → LAS", sub: o.note });
+    } else {
+      if (prevBack != null) {
+        const sl = Math.max(0, f.start - prevBack);
+        blocks.push({ t0: prevBack, t1: f.start, type: "sleep", label: "Sleep", sub: dur(sl) });
+        out.sleep += sl;
+        if (sl < 6 * 60) out.flags.push({ sev: "amber", day: d, idx: -1, text: `Only ${dur(sl)} of sleep before ${DAYNAMES[d]}` });
+      }
+    }
+    seq[d].forEach((item, idx) => {
+      const r = step(t, loc, item, d, cfg.buffer);
+      const flags = [];
+      r.problems.forEach(p => flags.push({ sev: "red", text: p }));
+      r.notes.forEach(n => flags.push(n));
+      if (item.baseTr != null && r.tr.min - item.baseTr >= 10) flags.push({ sev: "amber", text: `+${r.tr.min - item.baseTr} min to get here vs. when planned` });
+      if (item.baseTr != null && item.baseTr - r.tr.min >= 10) flags.push({ sev: "green", text: `${item.baseTr - r.tr.min} min closer now` });
+      if (r.tr.min) {
+        blocks.push({ t0: t, t1: t + r.tr.min, type: "travel", label: `${r.tr.min}m ${modeWord(r.tr.mode)}`, ref: [d, idx] });
+        if (r.tr.mode === "ride" || r.tr.mode === "drive") out.rideMin += r.tr.min;
+        out.spend.ride += r.tr.fare / (S.group / 2);
+      }
+      const p = item.k === "act" ? PBY[item.id] : null;
+      const type = p ? (p.kind === "meal" ? "meal" : (p.kind === "bar" || p.kind === "show") ? "bar" : "act") : item.k === "nap" ? "nap" : (item.k === "lunch" || item.k === "dinner" || item.k === "breakfast") ? "meal" : item.k === "checkin" ? "hotel" : "free";
+      const label = p ? p.name : { lunch: "Lunch nearby", dinner: "Dinner nearby", breakfast: "Breakfast + coffee", nap: `Nap (${S.napLen} min)`, checkin: `Drop bags at ${h.name}`, free: item.label || "Open time" }[item.k];
+      if (r.wait) blocks.push({ t0: r.arrive, t1: r.start, type: "free", label: "wait" });
+      if (r.end > f.end + (d === 3 ? 0 : 15) && item.k !== "checkin") flags.push({ sev: "red", text: d === 3 ? `Ends ${fmt(r.end)}; you need to leave for the airport by ${fmt(f.leave)}` : `Runs to ${fmt(r.end)}, past your ${fmt(S.curfew)} cutoff` });
+      blocks.push({ t0: r.start, t1: r.end, type, label, ref: [d, idx], flags, tr: r.tr, from: loc.name, item, dest: r.dest });
+      flags.forEach(fl => out.flags.push({ ...fl, day: d, idx, label }));
+      if (p) {
+        out.spend[p.kind === "meal" ? "food" : "act"] += p.cost * 2;
+        if (p.kind !== "meal") { out.interestSum += interest(p); out.interestN++; }
+        out.smoke += (p.smoke || 0) * p.dur; out.smokeMin += p.dur;
+      }
+      if (item.k === "lunch") out.spend.food += 45;
+      if (item.k === "dinner") out.spend.food += 120;
+      if (item.k === "breakfast") out.spend.food += 35;
+      if (item.k === "nap") out.nap += S.napLen;
+      t = r.end; loc = r.dest;
+    });
+    // end of day
+    if (d < 3) {
+      const tr = travel(loc, h, t);
+      if (tr.min) {
+        blocks.push({ t0: t, t1: t + tr.min, type: "travel", label: `${tr.min}m back` });
+        if (tr.mode !== "walk") out.rideMin += tr.min;
+        out.spend.ride += tr.fare / (S.group / 2);
+      }
+      prevBack = t + tr.min;
+      if (prevBack > f.end + 20) out.flags.push({ sev: "amber", day: d, idx: seq[d].length - 1, text: `Back at the hotel ${fmt(prevBack)}, ${dur(prevBack - f.end)} past your cutoff` });
+    } else {
+      const toH = travel(loc, h, t);
+      if (toH.min) blocks.push({ t0: t, t1: t + toH.min, type: "travel", label: "grab bags" });
+      const leaveAt = Math.max(t + toH.min + 10, f.leave);
+      const b = backObj(), base = 3 * DAY;
+      blocks.push({ t0: leaveAt, t1: leaveAt + f.toAir, type: "travel", label: "to LAS" });
+      blocks.push({ t0: leaveAt + f.toAir, t1: base + b.dep, type: "free", label: "Security + gate" });
+      blocks.push({ t0: base + b.dep, t1: base + b.dep + BACK_MIN, type: "flight", label: "LAS → GRR", sub: b.note });
+      out.spend.ride += (toH.fare + travel(h, AIRPORT, leaveAt).fare) / (S.group / 2);
+      if (leaveAt + f.toAir > base + b.dep - 70) out.flags.push({ sev: "red", day: 3, idx: seq[3].length - 1, text: `Reaches the airport ${fmt(leaveAt + f.toAir)}, under 70 min before the flight` });
+      if (b.id === "dawn") out.flags.push({ sev: "amber", day: 3, idx: -1, text: `Dawn flight: alarm around ${fmt(f.start)}` });
+    }
+    out.days.push({ blocks, frame: f });
+  }
+  // hotel + car costs
+  const n = 3, hrate = Math.round(h.rate * dateObj().mult);
+  out.spend.hotel = Math.round((hrate * 1.134 + h.fee) * n);
+  out.spend.flight = flightCostPP().total * 2;
+  out.spend.car = S.car ? 3 * 75 + 3 * (h.area === "strip" ? 22 : 10) : 0;
+  out.hrate = hrate;
+  return out;
+}
+
+/* ---------- auto-builder ---------- */
+function build() {
+  const seq = [[], [], [], []];
+  const cfg = paceCfg();
+  const used = new Set();
+  let spent = 0;
+  const budgetLeft = () => S.budget - spent;
+  for (let d = 0; d < 4; d++) {
+    const f = frame(d), base = d * DAY, day = seq[d];
+    let t = f.start, loc = f.startLoc, acts = 0, bars = 0;
+    let lunch = false, dinner = false, nap = S.napLen === 0;
+    const push = item => { const r = step(t, loc, item, d, cfg.buffer); item.baseTr = r.tr.min; day.push(item); t = r.end; loc = r.dest; spent += ({ lunch: 45, dinner: 120, breakfast: 35 })[item.k] || 0; return r; };
+    if (d === 0) { push({ k: "checkin" }); if (t > base + H("14:30")) lunch = true; if (t > base + S.napAt - 60) nap = true; }
+    else if (!(d === 3 && f.end - t < 60)) push({ k: "breakfast" });
+    if (d === 3) { nap = true; dinner = true; }
+    if (d === 3 && f.end - t < 60) continue;
+    let guard = 0, prevKind = null;
+    while (t < f.end - 25 && guard++ < 40) {
+      const md = t - base;
+      if (!lunch && md >= H("11:45")) {
+        lunch = true;
+        // named lunch option?
+        const opt = bestOf(["esthers"].filter(id => !used.has(id)), t, loc, d, cfg, base + H("14:30"));
+        if (opt && opt.score > 7.5 && S.vibe.food > 70 && budgetLeft() > PBY[opt.id].cost * 2) { used.add(opt.id); spent += PBY[opt.id].cost * 2; push({ k: "act", id: opt.id }); }
+        else push({ k: "lunch" });
+        prevKind = "meal"; continue;
+      }
+      if (!nap && md >= S.napAt - 20) { nap = true; push({ k: "nap" }); prevKind = "nap"; continue; }
+      if (!dinner && md >= H("17:30")) {
+        dinner = true;
+        const opt = bestOf(PLACES.filter(p => p.kind === "meal" && !used.has(p.id)).map(p => p.id), t, loc, d, cfg, base + H("21:30"));
+        const genericScore = 6.2 - S.vibe.food * 0.03;
+        if (opt && opt.score > genericScore && budgetLeft() > PBY[opt.id].cost * 2) { used.add(opt.id); spent += PBY[opt.id].cost * 2; push({ k: "act", id: opt.id }); }
+        else push({ k: "dinner" });
+        prevKind = "meal"; continue;
+      }
+      // next anchor
+      let anchor = f.end;
+      if (!lunch) anchor = Math.min(anchor, base + H("14:15"));
+      if (!nap) anchor = Math.min(anchor, base + S.napAt + 20);
+      if (!dinner) anchor = Math.min(anchor, base + H("20:15"));
+      const pool = PLACES.filter(p => p.kind !== "meal" && !used.has(p.id) && (!p.car || S.car)).map(p => p.id);
+      const cand = acts < cfg.maxActs + 2 ? bestOf(pool, t, loc, d, cfg, anchor, { prevKind, bars }) : null;
+      if (cand && cand.score >= cfg.minScore && budgetLeft() >= PBY[cand.id].cost * 2) {
+        const p = PBY[cand.id];
+        used.add(cand.id); spent += p.cost * 2;
+        push({ k: "act", id: cand.id });
+        if (p.kind !== "bar") acts++; else bars++;
+        prevKind = p.kind;
+        if (cand.id === "mob") used.add("underground_soft");
+        continue;
+      }
+      // nothing worth it: open time until next anchor (or call it a night)
+      if (anchor >= f.end) {
+        const left = f.end - t - 10;
+        if (left >= 45) push({ k: "free", dur: Math.min(150, left), label: d === 3 ? "Open time · last wander, pack up" : md < H("17:00") ? "Open time · wander or pool" : "Open time · hotel bar or early night" });
+        break;
+      }
+      const gap = Math.min(90, anchor - t - 10);
+      if (gap < 15) { t = anchor; continue; }
+      push({ k: "free", dur: gap, label: md < H("17:00") ? "Open time · wander or pool" : "Open time · drink at the hotel bar" });
+      prevKind = "free";
+    }
+  }
+  return seq;
+}
+function bestOf(ids, t, loc, d, cfg, anchor, ctx = {}) {
+  let best = null;
+  const base = d * DAY;
+  for (const id of ids) {
+    const p = PBY[id];
+    const r = step(t, loc, { k: "act", id }, d, cfg.buffer);
+    if (r.problems.length) continue;
+    if (r.wait > 50) continue;
+    if (r.end > anchor + 10) continue;
+    if (d === 3 && r.end > frame(3).end) continue;
+    let s = interest(p);
+    s -= r.tr.min * 0.055 * (1.3 - S.pace / 200);
+    s -= r.wait * 0.04;
+    s -= (p.smoke || 0) * (1 - S.smokeTol / 100) * 0.38;
+    const md = r.start - base;
+    if (p.afterDark) s += md >= sunset(d) + 10 ? 1.4 : -2.5;
+    if (p.kind === "bar") { s += md >= H("20:00") ? 1.0 : md < H("16:00") ? -3 : 0; if ((ctx.bars || 0) >= 2) s -= 2.5; }
+    if (ctx.prevKind && ctx.prevKind === p.kind && p.kind === "bar") s -= 1.2;
+    if (p.kind === "show" && md < H("16:00")) s -= 1;
+    if (id === "underground" && md < H("16:00")) s -= 1.5;
+    if (p.cost >= 150) s -= (1 - S.budget / 2000) * 3;
+    if (!best || s > best.score) best = { id, score: s, r };
+  }
+  return best;
+}
+
+/* ---------- hotel ranking ---------- */
+function hotelFit(h) {
+  const rate = h.rate * dateObj().mult;
+  let s = 10;
+  if (rate > S.maxRate) s -= (rate - S.maxRate) / 25;
+  s -= h.smoke * (1 - S.smokeTol / 100) * 0.7;
+  s -= Math.abs(h.quiet - S.quietPref / 10) * 0.35;
+  return s;
+}
+function rankedHotels() { return HOTELS.filter(h => h.area === S.area).sort((a, b) => hotelFit(b) - hotelFit(a)); }
+
+/* ---------- unlocks when the hotel changes ---------- */
+function unlocksFor(prevId, newId) {
+  if (!prevId || prevId === newId) return [];
+  const oldH = HOTELS.find(h => h.id === prevId), newH = HOTELS.find(h => h.id === newId);
+  const inPlan = new Set(S.seq.flat().filter(i => i.k === "act").map(i => i.id));
+  const t = 1 * DAY + H("14:00");
+  const res = [];
+  for (const p of PLACES) {
+    if (inPlan.has(p.id) || (p.car && !S.car)) continue;
+    const a = travel(newH, p, t), b = travel(oldH, p, t);
+    if (a.min <= 14 && b.min - a.min >= 8) res.push({ p, min: a.min, mode: a.mode, saved: b.min - a.min });
+  }
+  return res.sort((x, y) => y.saved - x.saved).slice(0, 6);
+}
+
+/* ---------- rendering ---------- */
+let SIM = null;
+const TL = { v0: 0, v1: 4 * DAY, W: 1000 };
+function tlBounds() { return { min: outObj().dep - 60, max: 3 * DAY + backObj().dep + BACK_MIN + 60 }; }
+
+function recompute() { SIM = simulate(S.seq); render(); }
+function rebuild(msg) {
+  S.seq = build(); S.prevHotel = null; S.notice = msg || null; S.unlocks = [];
+  recompute();
+}
+
+function render() {
+  renderTiles(); renderPills(); renderTimeline(); renderBanner(); renderUnlocks(); renderDays(); renderPool(); renderHotels(); renderSegs();
+}
+
+function gaugeSVG(v) { // v 0..10
+  const a = -120 + clamp(v, 0, 10) * 24, r = 26, cx = 32, cy = 32;
+  const pt = ang => [cx + r * Math.cos((ang - 90) * Math.PI / 180), cy + r * Math.sin((ang - 90) * Math.PI / 180)];
+  const [x0, y0] = pt(-120), [x1, y1] = pt(120), [xv, yv] = pt(a);
+  const large = a - -120 > 180 ? 1 : 0;
+  return `<svg width="64" height="54" viewBox="0 0 64 54" aria-hidden="true">
+    <path d="M${x0} ${y0} A${r} ${r} 0 1 1 ${x1} ${y1}" fill="none" stroke="#3b3146" stroke-width="6" stroke-linecap="round"/>
+    <path d="M${x0} ${y0} A${r} ${r} 0 ${large} 1 ${xv} ${yv}" fill="none" stroke="var(--neon)" stroke-width="6" stroke-linecap="round"/>
+    <line x1="${cx}" y1="${cy}" x2="${xv}" y2="${yv}" stroke="var(--bulb)" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="3" fill="var(--bulb)"/></svg>`;
+}
+function renderTiles() {
+  const s = SIM.spend, h = hotel();
+  const variable = s.act + s.food + s.ride + s.car;
+  const total = Math.round(s.hotel + variable + s.flight);
+  const weird = SIM.interestN ? SIM.interestSum / SIM.interestN : 0;
+  const smoke = clamp((SIM.smokeMin ? SIM.smoke / SIM.smokeMin : 0) * 0.6 + h.smoke * 0.4, 0, 10);
+  const red = SIM.flags.filter(f => f.sev === "red").length;
+  const overBudget = variable > S.budget;
+  document.getElementById("tiles").innerHTML = `
+    <div class="tile"><span class="k">Per couple (est.)</span><span class="v">$${total.toLocaleString()}</span><span class="s">hotel $${s.hotel.toLocaleString()} · fun + food $${Math.round(s.act + s.food).toLocaleString()} · rides $${Math.round(s.ride)}${s.car ? ` · car $${s.car}` : ""}</span></div>
+    <div class="tile"><span class="k">Flights GRR ⇄ LAS</span><span class="v">$${s.flight.toLocaleString()}</span><span class="s">per couple · $${s.flight / 2}/person round trip incl. ${S.bags === "none" ? "no bags" : S.bags === "carry" ? "a carry-on" : "carry-on + checked bag"}</span></div>
+    <div class="tile"><span class="k">Fun budget used</span><span class="v" style="color:${overBudget ? "var(--bad)" : "var(--ink)"}">${Math.round(variable / S.budget * 100)}%</span><span class="s">$${Math.round(variable).toLocaleString()} of $${S.budget.toLocaleString()} (tickets, food, rides)</span></div>
+    <div class="tile gauge">${gaugeSVG(weird)}<div><span class="k">Weird-o-meter</span><div class="v">${weird.toFixed(1)}</div><span class="s">how well stops match the faders</span></div></div>
+    <div class="tile"><span class="k">Smoke exposure</span><span class="v" style="color:${smoke > 5 ? "var(--warn)" : smoke < 2 ? "var(--good)" : "var(--ink)"}">${smoke < 2 ? "Low" : smoke < 4.5 ? "Some" : smoke < 6.5 ? "Noticeable" : "Grody"}</span><span class="s">hotel ${h.smoke <= 1 ? "smoke-free" : "has a smoking casino floor"} · ${smoke.toFixed(1)}/10</span></div>
+    <div class="tile"><span class="k">In cars</span><span class="v">${dur(SIM.rideMin)}</span><span class="s">${S.car ? "driving + parking" : "rideshares incl. pickup waits"}</span></div>
+    <div class="tile"><span class="k">Sleep + naps</span><span class="v">${dur(SIM.sleep + SIM.nap)}</span><span class="s">${dur(SIM.sleep)} sleep · ${dur(SIM.nap)} napping</span></div>
+    <div class="tile"><span class="k">Timing check</span><span class="v" style="color:${red ? "var(--bad)" : "var(--good)"}">${red ? red + " broken" : "All good"}</span><span class="s">${SIM.flags.filter(f => f.sev === "amber").length} heads-ups · ${SIM.flags.filter(f => f.sev === "green").length} wins</span></div>`;
+}
+function renderPills() {
+  const c = sev => SIM.flags.filter(f => f.sev === sev).length;
+  const r = c("red"), a = c("amber"), g = c("green") + (S.unlocks?.length || 0);
+  document.getElementById("flagPills").innerHTML =
+    `${r ? `<button class="pill red" data-jump="red"><span class="dot"></span>${r} can't happen as planned</button>` : `<span class="pill green"><span class="dot"></span>Every stop is reachable and open</span>`}
+     ${a ? `<button class="pill amber" data-jump="amber"><span class="dot"></span>${a} heads-up${a > 1 ? "s" : ""}</button>` : ""}
+     ${g ? `<button class="pill green" data-jump="green"><span class="dot"></span>${g} new or closer</button>` : ""}`;
+}
+function renderBanner() {
+  const el = document.getElementById("banner");
+  if (!S.notice) { el.innerHTML = ""; return; }
+  const red = SIM.flags.filter(f => f.sev === "red").length;
+  el.innerHTML = `<div class="banner ${red ? "" : "ok"}"><span>${S.notice} ${red ? `<strong style="color:var(--bad)">${red} stop${red > 1 ? "s" : ""} no longer work.</strong>` : "Nothing broke."}</span>
+    <span class="row"><button class="btn solid" id="bannerRebuild">Rebuild around this</button><button class="btn ghost" id="bannerDismiss">Keep my plan</button></span></div>`;
+}
+function renderUnlocks() {
+  const el = document.getElementById("unlocks");
+  const u = S.unlocks || [];
+  const perks = [];
+  const h = hotel();
+  if (S.prevHotel && S.prevHotel !== h.id) {
+    if (h.id === "circa") perks.push("Circa's heated Stadium Swim is right downstairs (per Gemini; confirm)");
+    if (h.id === "cosmo") perks.push("Cosmo's hidden bars are an elevator ride away");
+    if (h.smoke <= 1 && HOTELS.find(x => x.id === S.prevHotel).smoke > 3) perks.push("No smoky casino floor between you and the elevator");
+  }
+  if (!u.length && !perks.length) { el.innerHTML = ""; return; }
+  el.innerHTML = `<div class="panel" style="border-color:#2c5a40;display:grid;gap:8px"><h2 style="color:var(--good)">Unlocked by the move to ${esc(h.name)}</h2>
+    <div class="unlock">${perks.map(p => `<span class="pill green">${esc(p)}</span>`).join("")}
+    ${u.map(x => `<span class="pill green">${esc(x.p.name)} · ${x.min}m ${modeWord(x.mode)} (${x.saved}m closer)
+      <select aria-label="Add ${esc(x.p.name)} to a day" data-add="${x.p.id}" style="background:transparent;border:0;color:var(--good)"><option value="">+ add</option>${DAYNAMES.map((n, i) => `<option value="${i}">${n}</option>`).join("")}</select></span>`).join("")}</div></div>`;
+}
+const TYPECOL = { act: "var(--neon)", bar: "var(--bar)", meal: "var(--bulb)", nap: "var(--nap)", flight: "var(--flight)", hotel: "#8a7a96", free: "#3a3046", sleep: "#2a2433", travel: "var(--transit)" };
+function renderDays() {
+  const el = document.getElementById("days");
+  const dlabel = d => { const dt = dateObj(); const n = dt.fri + d; return n > 31 ? `Feb ${n - 31}` : `Jan ${n}`; };
+  el.innerHTML = SIM.days.map((day, d) => {
+    const rows = [];
+    const dayFlags = SIM.flags.filter(f => f.day === d && f.idx === -1);
+    dayFlags.forEach(f => rows.push(`<span class="flag ${f.sev}">${esc(f.text)}</span>`));
+    day.blocks.forEach(b => {
+      if (b.type === "flight") { rows.push(`<div class="item" style="--c:var(--flight)"><div class="tm">${fmt(b.t0)}<br>${fmt(b.t1)}</div><div><div class="ttl">${b.label}</div><div class="sub">${esc(b.sub || "")} · times are Vegas time</div></div><div></div></div>`); return; }
+      if (!b.ref || b.type === "travel" || b.label === "wait") return;
+      const [dd, idx] = b.ref;
+      const item = S.seq[dd][idx];
+      if (b.tr && b.tr.min) rows.push(`<div class="leg">${b.tr.min} min ${modeWord(b.tr.mode)}${b.tr.fare ? ` · ~$${b.tr.fare}` : ""} from ${esc(b.from)}</div>`);
+      const p = item.k === "act" ? PBY[item.id] : null;
+      const hasRed = b.flags.some(f => f.sev === "red");
+      const focus = S.focus && S.focus[0] === dd && S.focus[1] === idx;
+      rows.push(`<div class="item${hasRed ? " has-red" : ""}${focus ? " focus" : ""}" style="--c:${hasRed ? "var(--bad)" : TYPECOL[b.type]}" id="it-${dd}-${idx}">
+        <div class="tm">${fmt(b.t0)}<br>${fmt(b.t1)}</div>
+        <div><div class="ttl">${esc(b.label)}</div>
+          ${p ? `<div class="sub">${p.cost ? `$${p.cost}/person` : "free"}${p.book ? " · book ahead" : ""}${p.verify ? " · confirm hours" : ""}</div>` : ""}
+          ${b.flags.map(f => `<span class="flag ${f.sev}">${esc(f.text)}</span>`).join("")}
+        </div>
+        <div class="acts">
+          <button data-mv="${dd},${idx},-1" aria-label="Move earlier">▲</button>
+          <button data-mv="${dd},${idx},1" aria-label="Move later">▼</button>
+          ${item.k === "checkin" ? "" : `<button data-rm="${dd},${idx}" aria-label="Remove">✕</button>`}
+        </div></div>`);
+    });
+    const f = day.frame;
+    if (d < 3) rows.push(`<div class="leg" style="color:var(--muted);border-color:var(--line)">Back to ${esc(hotel().name)} · lights out</div>`);
+    return `<div class="day"><h3>${DAYNAMES[d]} <span>${dlabel(d)} · sunset ${fmt(sunset(d))}</span></h3>${rows.join("")}
+      <div class="row" style="margin-top:4px"><button class="btn ghost" data-addfree="${d}" style="font-size:11.5px;padding:3px 8px">+ open time</button>${d > 0 && d < 3 && !S.seq[d].some(i => i.k === "nap") && S.napLen ? `<button class="btn ghost" data-addnap="${d}" style="font-size:11.5px;padding:3px 8px">+ nap</button>` : ""}</div></div>`;
+  }).join("");
+}
+/* ---------- original neon-postcard art, one per place (drawn here, no photos) ---------- */
+const SKY = { night: ["#1b1030", "#3a1846"], dusk: ["#2a1240", "#c2456b"], desert: ["#3d1d3a", "#f08a4b"], dark: ["#07060a", "#1c1424"], green: ["#06140f", "#163a2c"], red: ["#14060a", "#4a0f1c"] };
+const glowL = (d, c, w = 3) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w + 5}" opacity=".25" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const stars = n => Array.from({ length: n }, (_, i) => `<circle cx="${(i * 73) % 300}" cy="${(i * 37) % 70}" r="${i % 3 ? .8 : 1.3}" fill="#fff" opacity="${.3 + (i % 4) * .15}"/>`).join("");
+const moon = (x, y, r = 16, c = "#ffe9b0") => `<circle cx="${x}" cy="${y}" r="${r + 8}" fill="${c}" opacity=".12"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+const ground = c => `<rect x="0" y="132" width="300" height="28" fill="${c}"/>`;
+const ART = {
+  haunted: ["night", () => stars(18) + moon(240, 36) +
+    `<path d="M70 132V82l40-34 40 34v50z" fill="#120b18"/><path d="M110 48l18 15V40h8v30" fill="#120b18"/><path d="M150 132V92l34-26 34 26v40z" fill="#160d1d"/>` +
+    `<rect x="98" y="92" width="10" height="14" fill="#ffb347"/><rect x="118" y="92" width="10" height="14" fill="#ffb347" opacity=".35"/><rect x="176" y="100" width="10" height="12" fill="#ff4fa3"/>` +
+    `<path d="M0 128 Q60 112 120 126 T300 120 V160 H0z" fill="#b9a3d6" opacity=".18"/>` + ground("#0b0710")],
+  flashlight: ["dark", () => `<path d="M40 150 L300 40 L300 160 Z" fill="#fff3c4" opacity=".14"/><path d="M40 150 L300 70 L300 140 Z" fill="#fff3c4" opacity=".18"/>` +
+    `<rect x="18" y="138" width="38" height="14" rx="4" transform="rotate(-22 37 145)" fill="#3a3046"/>` +
+    `<circle cx="215" cy="92" r="9" fill="#e9dcc8"/><circle cx="212" cy="90" r="1.5" fill="#111"/><circle cx="219" cy="90" r="1.5" fill="#111"/><path d="M204 100 q11 26 22 0 z" fill="#d8c8b0"/>`],
+  horror: ["red", () => `<rect x="20" y="70" width="260" height="62" fill="#1a080d"/><path d="M20 70 L150 40 L280 70z" fill="#22090f"/>` +
+    glowL("M60 98h180", "#ff3b3b", 3) + `<text x="150" y="122" text-anchor="middle" font-family="Bungee, Arial Black, sans-serif" font-size="15" fill="#ff5d5d">SCREAM HERE</text>` +
+    `<path d="M128 40 q-14 -22 -4 -36 M172 40 q14 -22 4 -36" stroke="#ff5d5d" stroke-width="3" fill="none" opacity=".7"/>` + ground("#0a0306")],
+  omega: ["night", () => `<rect x="0" y="40" width="300" height="92" fill="#1a1530"/>` +
+    [50, 74, 98].map(y => `<rect x="14" y="${y}" width="110" height="5" fill="#3e3566"/>` + [0, 1, 2, 3, 4, 5].map(i => `<rect x="${18 + i * 18}" y="${y - 12}" width="12" height="12" rx="2" fill="${["#ff4fa3", "#5fd4e8", "#ffb347", "#b483ff"][(i + y) % 4]}"/>`).join("")).join("") +
+    [0, 1, 2, 3].map(i => `<ellipse cx="215" cy="86" rx="${48 - i * 11}" ry="${40 - i * 9}" fill="none" stroke="${["#5fd4e8", "#b483ff", "#ff4fa3", "#ffb347"][i]}" stroke-width="3" opacity=".85"/>`).join("") + ground("#0e0b1c")],
+  area15: ["night", () => Array.from({ length: 9 }, (_, i) => `<line x1="${i * 40 - 20}" y1="160" x2="150" y2="70" stroke="#b483ff" opacity=".5"/>`).join("") +
+    [100, 116, 132, 150].map(y => `<line x1="0" y1="${y}" x2="300" y2="${y}" stroke="#ff4fa3" opacity=".45"/>`).join("") +
+    glowL("M110 60 L150 30 L190 60 Z", "#5fd4e8", 3) + `<text x="150" y="56" text-anchor="middle" font-family="Bungee, Arial Black, sans-serif" font-size="11" fill="#5fd4e8">15</text>`],
+  mob: ["dusk", () => `<rect x="60" y="60" width="180" height="72" fill="#1e1420"/><path d="M50 60 L150 30 L250 60z" fill="#251a28"/>` +
+    [0, 1, 2, 3, 4, 5].map(i => `<rect x="${74 + i * 28}" y="66" width="10" height="62" fill="#3a2b3c"/>`).join("") +
+    `<path d="M200 0 L120 132 L150 132 Z" fill="#fff6d0" opacity=".1"/>` + `<rect x="138" y="100" width="24" height="32" fill="#ffb347" opacity=".8"/>` + ground("#140c14")],
+  underground: ["dark", () => `<rect x="0" y="0" width="300" height="160" fill="#1a110c"/>` +
+    [0, 1, 2].map(i => `<ellipse cx="${60 + i * 80}" cy="112" rx="30" ry="22" fill="#5a3518"/><line x1="${30 + i * 80}" y1="104" x2="${90 + i * 80}" y2="104" stroke="#2b1a0c" stroke-width="3"/><line x1="${30 + i * 80}" y1="120" x2="${90 + i * 80}" y2="120" stroke="#2b1a0c" stroke-width="3"/>`).join("") +
+    `<rect x="120" y="18" width="60" height="62" rx="6" fill="#2c1d12" stroke="#ffb347" stroke-width="2"/><rect x="138" y="34" width="24" height="10" fill="#ffb347"/>`],
+  neon: ["night", () => stars(14) + glowL("M30 120 L90 60 L120 90 L180 40", "#ffb347", 4) + `<path d="M180 40 l-14 0 m14 0 l0 14" stroke="#ffb347" stroke-width="4" fill="none"/>` +
+    glowL("M210 120 l14 -34 l14 34 l-34 -22 h40 z", "#ff4fa3", 2.5) + glowL("M40 140 h60", "#5fd4e8", 3) +
+    `<text x="225" y="146" font-family="Bungee, Arial Black, sans-serif" font-size="14" fill="#5fd4e8" opacity=".9">MOTEL</text>` + ground("#0c0812")],
+  tussauds: ["dark", () => `<rect x="0" y="0" width="300" height="160" fill="#1a1218"/><circle cx="150" cy="64" r="26" fill="#e8c9a8"/><path d="M106 140 q44 -60 88 0z" fill="#3a2430"/>` +
+    `<path d="M124 52 q26 -32 52 0" fill="#3a2a1c"/><circle cx="141" cy="64" r="2.4" fill="#222"/><circle cx="159" cy="64" r="2.4" fill="#222"/><path d="M142 76 q8 5 16 0" stroke="#a25" stroke-width="2" fill="none"/>` +
+    [60, 240].map(x => `<rect x="${x - 5}" y="94" width="10" height="44" fill="#efe3c8"/><path d="M${x} 80 q6 8 0 14 q-6 -6 0 -14" fill="#ffb347"/>`).join("")],
+  realbodies: ["dark", () => `<rect x="0" y="0" width="300" height="160" fill="#100d14"/>` +
+    glowL("M150 30 a14 14 0 1 1 0.1 0 M150 58 v50 M128 70 h44 M150 108 l-16 34 M150 108 l16 34 M128 70 l-10 34 M172 70 l10 34", "#e8e0ff", 2.5) +
+    [0, 1, 2, 3].map(i => `<path d="M138 ${76 + i * 7} q12 4 24 0" stroke="#e8e0ff" stroke-width="2" fill="none" opacity=".7"/>`).join("") + `<circle cx="156" cy="80" r="5" fill="#ff5d5d"/>`],
+  pinball: ["night", () => `<path d="M60 160 L100 20 L200 20 L240 160Z" fill="#1d1430" stroke="#b483ff" stroke-width="2"/>` +
+    [[130, 60, "#ff4fa3"], [170, 64, "#5fd4e8"], [150, 92, "#ffb347"]].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="14" fill="${c}" opacity=".25"/><circle cx="${x}" cy="${y}" r="9" fill="${c}"/>`).join("") +
+    `<path d="M112 138 l26 -8 l-26 -2z M188 138 l-26 -8 l26 -2z" fill="#ffb347"/><circle cx="196" cy="114" r="5" fill="#e6e6f0"/>`],
+  atomic: ["desert", () => `<circle cx="150" cy="58" r="40" fill="#ffd27a" opacity=".85"/><ellipse cx="150" cy="50" rx="52" ry="24" fill="#ff9a52"/><ellipse cx="150" cy="46" rx="36" ry="16" fill="#ffcf73"/>` +
+    `<path d="M140 70 q10 34 -6 62 h32 q-16 -28 -6 -62z" fill="#e0773f"/><ellipse cx="150" cy="128" rx="60" ry="8" fill="#a4462e"/>` + ground("#5a2a24") + `<path d="M0 132 L40 112 L80 132 M220 132 L260 116 L300 132" fill="#4a2020"/>`],
+  ghosttour: ["night", () => stars(12) + `<rect x="0" y="62" width="40" height="70" fill="#140d1a"/><rect x="250" y="50" width="50" height="82" fill="#140d1a"/>` +
+    `<path d="M140 132 v-46 a24 24 0 0 1 48 0 v46 l-8 -8 l-8 8 l-8 -8 l-8 8 l-8 -8z" fill="#e8e2f4" opacity=".85"/><circle cx="156" cy="88" r="3" fill="#160d1d"/><circle cx="172" cy="88" r="3" fill="#160d1d"/>` +
+    `<rect x="78" y="96" width="14" height="18" rx="3" fill="#ffb347"/><circle cx="85" cy="105" r="22" fill="#ffb347" opacity=".15"/><line x1="85" y1="96" x2="85" y2="86" stroke="#888"/>` + ground("#0b0710")],
+  sphere: ["night", () => stars(16) + `<circle cx="150" cy="80" r="56" fill="#1d6fd8"/><circle cx="150" cy="80" r="56" fill="none" stroke="#5fd4e8" stroke-width="2"/>` +
+    `<ellipse cx="150" cy="80" rx="30" ry="18" fill="#fff"/><circle cx="150" cy="80" r="13" fill="#3fb36b"/><circle cx="150" cy="80" r="6" fill="#111"/><circle cx="154" cy="76" r="2.5" fill="#fff"/>` + ground("#0c0812")],
+  absinthe: ["green", () => [0, 1, 2, 3, 4, 5, 6, 7].map(i => `<path d="M150 20 L${i * 42 - 10} 132 L${i * 42 + 11} 132Z" fill="${i % 2 ? "#0f2a20" : "#1d5a3e"}"/>`).join("") +
+    `<path d="M150 46 q-24 -14 -20 10 q10 4 20 -10 q24 -14 20 10 q-10 4 -20 -10" fill="#7dffb0" opacity=".85"/><circle cx="150" cy="64" r="5" fill="#cfffe2"/>` + glowL("M110 132 h80", "#7dffb0", 2)],
+  goldentiki: ["dusk", () => `<path d="M30 132 q20 -70 -10 -110 M30 60 q-30 -10 -30 10 M30 60 q30 -16 40 6" stroke="#0f2a1e" stroke-width="6" fill="none"/>` +
+    `<rect x="120" y="34" width="64" height="98" rx="8" fill="#d79a2b"/><rect x="132" y="56" width="14" height="10" fill="#3a1f05"/><rect x="158" y="56" width="14" height="10" fill="#3a1f05"/><rect x="134" y="86" width="36" height="14" rx="3" fill="#3a1f05"/><path d="M142 104 v12 M152 104 v12 M162 104 v12" stroke="#d79a2b" stroke-width="3"/>` +
+    `<circle cx="252" cy="40" r="10" fill="#e8e0d0"/><circle cx="249" cy="38" r="2" fill="#222"/><circle cx="256" cy="38" r="2" fill="#222"/>` + ground("#2a0f1c")],
+  frankies: ["dusk", () => `<rect x="110" y="30" width="80" height="102" rx="10" fill="#6b3a1c"/><path d="M122 58 h20 v10 h-20z M158 58 h20 v10 h-20z" fill="#1a0c05"/><path d="M128 92 q22 18 44 0" stroke="#1a0c05" stroke-width="6" fill="none"/>` +
+    glowL("M40 50 h50", "#ff3b6b", 3) + `<text x="65" y="78" text-anchor="middle" font-family="Bungee, Arial Black, sans-serif" font-size="12" fill="#ff5d8a">TIKI</text>` + [0, 1, 2, 3, 4].map(i => `<text x="${222 + (i % 3) * 22}" y="${54 + Math.floor(i / 3) * 24}" font-size="16">☠</text>`).join("").replace(/<text /g, '<text fill="#ffe9b0" ') + ground("#2a0f1c")],
+  velveteen: ["night", () => `<rect x="0" y="0" width="300" height="160" fill="#241024"/><path d="M60 132 q0 -40 40 -40 q40 0 40 40z" fill="#ff8fc8" opacity=".35"/>` +
+    `<ellipse cx="190" cy="104" rx="26" ry="22" fill="#f4c6dd"/><circle cx="214" cy="84" r="14" fill="#f4c6dd"/><ellipse cx="208" cy="54" rx="5" ry="20" fill="#f4c6dd" transform="rotate(-12 208 54)"/><ellipse cx="222" cy="56" rx="5" ry="20" fill="#f4c6dd" transform="rotate(10 222 56)"/><circle cx="218" cy="82" r="2" fill="#241024"/>` +
+    `<path d="M70 50 h40 l-20 26 z M90 76 v22 M78 98 h24" stroke="#ffe9b0" stroke-width="3" fill="none"/>` + ground("#3a1236")],
+  atomicliq: ["night", () => stars(12) + glowL("M90 40 h120 l-60 60 z M150 100 v28 M126 128 h48", "#5fd4e8", 3) +
+    [0, 60, 120].map(a => `<ellipse cx="150" cy="58" rx="40" ry="12" fill="none" stroke="#ff4fa3" stroke-width="2" transform="rotate(${a} 150 58)" opacity=".8"/>`).join("") + `<circle cx="150" cy="58" r="5" fill="#ffb347"/>` + ground("#0c0812")],
+  fremont: ["night", () => `<path d="M0 30 Q150 -10 300 30 V60 Q150 20 0 60Z" fill="#1d1430"/>` +
+    Array.from({ length: 30 }, (_, i) => `<rect x="${i * 10}" y="${34 + Math.sin(i / 3) * 6}" width="8" height="8" fill="${["#ff4fa3", "#5fd4e8", "#ffb347", "#b483ff"][i % 4]}" opacity=".8"/>`).join("") +
+    `<rect x="10" y="70" width="60" height="62" fill="#1a1222"/><rect x="230" y="64" width="70" height="68" fill="#1a1222"/>` + glowL("M20 82 h40", "#ffb347", 3) + glowL("M240 78 h50", "#ff4fa3", 3) + ground("#0c0812")],
+  ghostdonkey: ["dark", () => `<rect x="110" y="30" width="80" height="102" fill="#1c1418" stroke="#3a2b30"/>` +
+    glowL("M134 70 l-6 -22 l12 14 M166 70 l6 -22 l-12 14 M136 70 q14 -10 28 0 v26 q-14 14 -28 0 z", "#9be7ff", 2) +
+    `<circle cx="144" cy="80" r="2" fill="#9be7ff"/><circle cx="156" cy="80" r="2" fill="#9be7ff"/>`],
+  peppermill: ["night", () => `<rect x="0" y="0" width="300" height="160" fill="#1a0f2a"/><ellipse cx="150" cy="122" rx="90" ry="14" fill="#2a8fb0" opacity=".7"/>` +
+    [0, 1, 2, 3, 4].map(i => `<path d="M${118 + i * 16} 120 q-10 -30 8 -${50 + (i % 2) * 18} q14 30 4 ${50 + (i % 2) * 18}z" fill="${i % 2 ? "#ffb347" : "#ff5d5d"}" opacity=".9"/>`).join("") +
+    glowL("M40 40 h50", "#ff4fa3", 3) + glowL("M210 40 h50", "#b483ff", 3)],
+  esthers: ["dusk", () => `<rect x="0" y="100" width="300" height="60" fill="#5a2a1c"/><ellipse cx="150" cy="104" rx="70" ry="16" fill="#efe6d8"/><ellipse cx="150" cy="100" rx="40" ry="10" fill="#e9b04a"/>` +
+    `<path d="M120 98 q30 -16 60 0" stroke="#d68f2a" stroke-width="3" fill="none"/><path d="M232 60 q0 22 14 22 q14 0 14 -22z" fill="#7a1530" opacity=".85"/><path d="M246 82 v22 M236 104 h20" stroke="#efe6d8" stroke-width="2"/>`],
+  herbsrye: ["dark", () => `<rect x="0" y="0" width="300" height="160" fill="#140c10"/><path d="M110 50 q40 34 80 0z" fill="#c9862a" opacity=".85"/>` +
+    glowL("M110 50 q40 34 80 0 M150 76 v40 M128 118 h44", "#e8d9c0", 2) + `<path d="M196 44 q14 -20 30 -10 q-14 6 -30 10" fill="#3fb36b"/>`],
+  redrock: ["desert", () => `<path d="M0 132 L40 74 L80 96 L130 50 L190 92 L240 62 L300 104 V160 H0z" fill="#b2452e"/><path d="M0 132 L60 104 L120 120 L180 98 L250 116 L300 108 V160 H0z" fill="#7f2b20"/>` +
+    `<path d="M40 74 L80 96 L130 50" stroke="#f0a070" stroke-width="2" fill="none" opacity=".6"/>` + ground("#4a1d18")],
+  sevenmagic: ["desert", () => ground("#c98b5a") + [[50, "#ff4fa3,#ffe14f,#5fd4e8"], [95, "#ff8a2b,#b483ff,#3fd68a,#ffe14f"], [140, "#5fd4e8,#ff4fa3,#ffb347"], [185, "#3fd68a,#ffe14f,#ff4fa3,#5fd4e8"], [230, "#b483ff,#ff8a2b,#5fd4e8"]].map(([x, cs]) =>
+    cs.split(",").map((c, i) => `<ellipse cx="${x + (i % 2 ? 3 : -2)}" cy="${124 - i * 20}" rx="${17 - i}" ry="10" fill="${c}"/>`).join("")).join("")]
+};
+function artSVG(id) {
+  const a = ART[id]; if (!a) return "";
+  const [s0, s1] = SKY[a[0]];
+  return `<svg class="art" viewBox="0 0 300 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sky-${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s0}"/><stop offset="1" stop-color="${s1}"/></linearGradient></defs><rect width="300" height="160" fill="url(#sky-${id})"/>${a[1]()}</svg>`;
+}
+const LINKS = {
+  haunted: "https://thehauntedmuseum.com/", flashlight: "https://thehauntedmuseum.com/",
+  horror: "https://www.universalhorrorunleashed.com/", omega: "https://omegamart.com/", area15: "https://www.area15.com/",
+  mob: "https://themobmuseum.org/", underground: "https://themobmuseum.org/", neon: "https://www.neonmuseum.org/",
+  tussauds: "https://www.madametussauds.com/las-vegas/", pinball: "https://pinballmuseum.org/", atomic: "https://atomicmuseum.vegas/",
+  ghosttour: "https://ghostcitytours.com/ghost-tours/las-vegas-ghost-tours/shadow-sin-city-ghost-tour/", sphere: "https://www.thesphere.com/",
+  atomicliq: "https://atomic.vegas/", peppermill: "https://peppermilllasvegas.com/", esthers: "https://www.estherslv.com/",
+  redrock: "https://www.blm.gov/programs/national-conservation-lands/nevada/red-Rock-Canyon"
+};
+const mapLink = p => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name.replace(/\s*\(.*\)/, "") + " Las Vegas NV")}`;
+
+const PHOTOS = {"esthers": {"src": "photos/esthers.jpg", "cap": "Esther's Kitchen dining room", "own": true}, "tussauds": {"src": "photos/tussauds.jpg", "cap": "Elvis in wax at Madame Tussauds", "own": true}, "velveteen": {"src": "photos/velveteen.jpg", "cap": "Velveteen Rabbit lounge", "own": true}, "sevenmagic": {"src": "photos/sevenmagic.jpg", "cap": "Seven Magic Mountains, Ugo Rondinone", "own": true}, "frankies": {"src": "photos/frankies.jpg", "cap": "Frankie's Tiki Room bar", "own": true}, "herbsrye": {"src": "photos/herbsrye.jpg", "cap": "Herbs & Rye dining room", "own": true}, "goldentiki": {"src": "photos/goldentiki.jpg", "cap": "The Golden Tiki bar", "own": true}, "haunted": {"src": "photos/haunted.jpg", "cap": "Inside the Haunted Museum", "own": true}, "flashlight": {"src": "photos/haunted.jpg", "cap": "Inside the Haunted Museum", "own": true}, "absinthe": {"src": "photos/absinthe.jpg", "cap": "Inside the Absinthe Spiegeltent", "own": true}, "area15": {"src": "photos/area15.jpg", "by": "APK", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Area15_-_23.jpg", "cap": "Inside AREA15"}, "horror": {"src": "photos/horror.jpg", "cap": "Concept art of the themed bar inside", "own": true}, "omega": {"src": "photos/omega.jpg", "cap": "Meow Wolf atrium with the giant skull", "own": true}, "mob": {"src": "photos/mob.jpg", "cap": "Public Enemies gallery inside the Mob Museum", "own": true}, "underground": {"src": "photos/underground.jpg", "cap": "The Underground speakeasy bar", "own": true}, "neon": {"src": "photos/neon.jpg", "cap": "La Concha visitor center and lit signs at dusk", "own": true}, "atomic": {"src": "photos/atomic.jpg", "by": "Elizabeth K. Joseph", "lic": "CC BY 2.0", "page": "https://commons.wikimedia.org/wiki/File:Woo,_National_Atomic_Testing_Museum!_-Vegas_(21455683544).jpg", "cap": "National Atomic Testing Museum"}, "atomicliq": {"src": "photos/atomicliq.jpg", "by": "Missvain", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Atomic_Liquors_-_Dec_2019_-_Sarah_Stierch.jpg", "cap": "Atomic Liquors"}, "fremont": {"src": "photos/fremont.jpg", "by": "Julian Lupyan", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:Fremont_Street_Light_Canopy.jpg", "cap": "Fremont Street light canopy"}, "ghosttour": {"src": "photos/ghosttour.jpg", "cap": "El Cortez Hotel on Fremont at night", "own": true}, "ghostdonkey": {"src": "photos/ghostdonkey.jpg", "cap": "Ghost Donkey bar", "own": true}, "peppermill": {"src": "photos/peppermill.jpg", "cap": "Peppermill lounge under the blossom tree", "own": true}, "pinball": {"src": "photos/pinball.jpg", "by": "Anna Irene", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Pinball_Hall_of_Fame_(17299603793).jpg", "cap": "Pinball Hall of Fame"}, "realbodies": {"src": "photos/realbodies.jpg", "by": "Yelderberry", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Exterior_of_Horseshoe_Las_Vegas_2026-09-26_1.jpg", "cap": "Horseshoe, where REAL BODIES is housed"}, "redrock": {"src": "photos/redrock.jpg", "by": "Hermann Luyken", "lic": "CC0", "page": "https://commons.wikimedia.org/wiki/File:2012.09.09.102454_Scenic_drive_Red_Rock_Canyon_Nevada.jpg", "cap": "Red Rock Canyon scenic drive"}, "sphere": {"src": "photos/sphere.jpg", "by": "Y2kcrazyjoker4", "lic": "CC BY 4.0", "page": "https://commons.wikimedia.org/wiki/File:Sphere-exosphere-on-Jan-26-2024.jpg", "cap": "Sphere"}};
+function renderPool() {
+  const inPlan = new Set(S.seq.flat().filter(i => i.k === "act").map(i => i.id));
+  const h = hotel();
+  const list = [...PLACES].sort((a, b) => interest(b) - interest(a));
+  document.getElementById("pool").innerHTML = list.map(p => {
+    const tr = travel(h, p, DAY + H("14:00"));
+    const sc = interest(p);
+    const bars = Array.from({ length: 5 }, (_, i) => `<b style="height:${4 + i * 2.5}px;opacity:${sc / 2 > i ? 1 : .18}"></b>`).join("");
+    const site = LINKS[p.id];
+    return `<div class="pcard${inPlan.has(p.id) ? " inplan" : ""}" tabindex="0">
+      ${PHOTOS[p.id] ? `<img class="art" src="${PHOTOS[p.id].src}" alt="${esc(PHOTOS[p.id].cap)}" loading="lazy">` : artSVG(p.id)}<div class="veil"></div>
+      <div class="body">
+      <div class="top"><span class="nm">${esc(p.name)}</span><span class="bars" title="Match with your faders">${bars}</span></div>
+      <div class="info">${esc(p.info)}</div>
+      <div class="tagline"><span>${tr.min} min ${modeWord(tr.mode)} from ${esc(h.name.replace("The ", ""))}</span>${p.smoke >= 5 ? "<span style='color:var(--warn)'>smoky</span>" : ""}${p.car ? "<span>needs car</span>" : ""}</div>
+      <div class="links">${site ? `<a href="${site}" target="_blank" rel="noopener">Website ↗</a>` : ""}<a href="${mapLink(p)}" target="_blank" rel="noopener">Map ↗</a></div>
+      <div class="credit">${PHOTOS[p.id] ? (PHOTOS[p.id].own ? `${esc(PHOTOS[p.id].cap)} · photo you added` : `${esc(PHOTOS[p.id].cap)} · photo <a href="${PHOTOS[p.id].page}" target="_blank" rel="noopener">${esc(PHOTOS[p.id].by)}</a>, ${esc(PHOTOS[p.id].lic)}`) : "Illustration (no free photo found)"}</div>
+      <div class="adds">${inPlan.has(p.id) ? `<span class="muted" style="font-size:11.5px">In the plan</span>` : `<span class="muted" style="font-size:11.5px">Add to</span>${DAYNAMES.map((n, i) => `<button data-addp="${p.id},${i}">${n}</button>`).join("")}`}</div>
+      </div>
+    </div>`;
+  }).join("");
+}
+const HPHOTOS = {"fourseasons": {"src": "photos/hotel_fourseasons.jpg", "cap": "Strip-view king room at the Four Seasons", "by": "", "lic": "", "page": "", "own": true}, "reserve": {"src": "photos/hotel_reserve.jpg", "cap": "Two-queen room at The Reserve", "by": "", "lic": "", "page": "", "own": true}, "vdara": {"src": "photos/hotel_vdara.jpg", "cap": "King suite at Vdara", "by": "", "lic": "", "page": "", "own": true}, "waldorf": {"src": "photos/hotel_waldorf.jpg", "cap": "King room at the Waldorf Astoria", "by": "", "lic": "", "page": "", "own": true}, "dtgrand": {"src": "photos/hotel_dtgrand.jpg", "cap": "Downtown Grand entrance", "by": "Raul Jusinto", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:Downtown_Grand_(Las_Vegas,_Nevada).jpg"}, "cosmo": {"src": "photos/hotel_cosmo.jpg", "cap": "Terrace room at the Cosmopolitan", "by": "", "lic": "", "page": "", "own": true}};
+const roomsLink = h => `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(h.name + " Las Vegas guest room")}`;
+function renderHotels() {
+  const ranked = rankedHotels();
+  document.getElementById("hotelList").innerHTML = ranked.map((h, i) => {
+    const rate = Math.round(h.rate * dateObj().mult);
+    const ph = HPHOTOS[h.id];
+    const thumb = ph ? `<img class="hthumb" src="${ph.src}" alt="${esc(ph.cap)}" loading="lazy">` : `<span class="hthumb none" aria-hidden="true"><svg viewBox="0 0 40 28" width="40"><path d="M4 22V8M4 16h32v6M4 13h10a3 3 0 0 1 3 3M17 13h15a4 4 0 0 1 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>`;
+    return `<div class="hotel" role="button" tabindex="0" aria-pressed="${h.id === S.hotel}" data-hotel="${h.id}">
+      <span class="radio"></span>${thumb}
+      <span><span class="nm">${esc(h.name)}</span><div class="meta">${esc(h.note)}</div>
+        <div class="badges">${i === 0 ? `<span class="badge best">Best fit</span>` : ""}${h.smoke <= 1 ? `<span class="badge clean">Smoke-free</span>` : h.smoke >= 6 ? `<span class="badge smoky">Smoky casino</span>` : ""}<span class="badge">${h.gaming ? "Casino" : "No casino"}</span><span class="badge">Quiet ${h.quiet}/10</span>${h.fee ? `<span class="badge">+$${h.fee} resort fee</span>` : `<span class="badge clean">No resort fee</span>`}</div>
+        <div class="hlinks"><a href="${roomsLink(h)}" target="_blank" rel="noopener">Room photos ↗</a><span class="hcredit">${ph ? (ph.own ? `Pictured: ${esc(ph.cap)} · photo you added` : `Pictured: ${esc(ph.cap)} · <a href="${ph.page}" target="_blank" rel="noopener">${esc(ph.by)}</a>, ${esc(ph.lic)}`) : "No free photo of this hotel"}</span></div></span>
+      <span class="price">~$${rate}<div class="meta">/night est.</div></span></div>`;
+  }).join("");
+}
+function renderSegs() {
+  document.querySelectorAll("#areaSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.area === S.area));
+  document.querySelectorAll("#groupSeg button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.g === S.group));
+  document.getElementById("dateSeg").innerHTML = DATES.map(d => `<button data-date="${d.id}" aria-pressed="${d.id === S.date}">${d.label}${d.warn ? " ⚠" : ""}</button>`).join("");
+  document.getElementById("outSeg").innerHTML = OUT.map(o => `<button data-out="${o.id}" aria-pressed="${o.id === S.out}" title="${o.note}">${o.label} · lands ${fmtShort(o.arr)} · ~$${legCost(o).total}</button>`).join("");
+  document.getElementById("backSeg").innerHTML = BACK.map(o => `<button data-back="${o.id}" aria-pressed="${o.id === S.back}" title="${o.note}">${o.label} · ${fmtShort(o.dep)} · ~$${legCost(o).total}</button>`).join("");
+  document.querySelectorAll("#bagSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.bag === S.bags));
+  document.querySelectorAll("#fareSeg button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.fare === S.fareLevel));
+  const fc = flightCostPP(), line = l => `${l.air} $${l.fare} fare${l.fee ? ` + $${l.fee} booking fee` : ""}${l.bag ? ` + $${l.bag} bags` : ""}`;
+  document.getElementById("flightNote").innerHTML = `Per person, each way: out ${line(fc.o)}; home ${line(fc.b)}. Round trip <strong style="color:var(--ink)">$${fc.total}/person</strong>, $${fc.total * S.group} for ${S.group === 4 ? "all four" : "you two"}. Prices on the buttons are per person, one way.`;
+  const dt = dateObj();
+  document.getElementById("dateNote").innerHTML = `<strong style="color:${dt.warn ? "var(--warn)" : "var(--ink)"}">${dt.crowd}.</strong> ${dt.note} Hotel rates ×${dt.mult.toFixed(2)} vs. a quiet weekend.`;
+  document.getElementById("carToggle").checked = S.car;
+  document.getElementById("autoToggle").checked = S.auto;
+  document.getElementById("dayJump").innerHTML = ["All", ...DAYNAMES].map((n, i) => `<button data-jump-day="${i - 1}">${n}</button>`).join("");
+}
+
+/* ---------- timeline ---------- */
+function renderTimeline() {
+  const svg = document.getElementById("tl");
+  const W = svg.clientWidth || 1000, Hh = 150; TL.W = W;
+  const { v0, v1 } = TL, sc = W / (v1 - v0), X = t => (t - v0) * sc;
+  let g = "";
+  // day bands + hour ticks
+  const span = v1 - v0, step = span > 2 * DAY ? 360 : span > DAY ? 180 : span > 480 ? 60 : 30;
+  for (let d = 0; d < 4; d++) {
+    const x0 = X(d * DAY), x1 = X((d + 1) * DAY);
+    g += `<rect x="${x0}" y="0" width="${x1 - x0}" height="${Hh}" fill="${d % 2 ? "#15101a" : "#120e16"}"/>`;
+    g += `<text x="${Math.max(x0, 0) + 6}" y="16" fill="var(--bulb)" font-family="Bungee, Arial Black, sans-serif" font-size="12">${DAYNAMES[d]}</text>`;
+    const ss = X(d * DAY + sunset(d));
+    g += `<line x1="${ss}" x2="${ss}" y1="22" y2="${Hh - 20}" stroke="var(--bulb)" stroke-dasharray="3 4" opacity=".5"/>`;
+  }
+  for (let t = Math.ceil(v0 / step) * step; t <= v1; t += step) {
+    const x = X(t), md = ((t % DAY) + DAY) % DAY;
+    g += `<line x1="${x}" x2="${x}" y1="${Hh - 18}" y2="${Hh - 12}" stroke="#4a3e56"/>`;
+    if (md === 0) g += `<line x1="${x}" x2="${x}" y1="0" y2="${Hh}" stroke="#4a3e56"/>`;
+    g += `<text x="${x + 2}" y="${Hh - 3}" fill="var(--muted)" font-family="IBM Plex Mono" font-size="10">${fmtShort(t)}</text>`;
+  }
+  // blocks
+  SIM.days.forEach(day => day.blocks.forEach(b => {
+    const x = X(b.t0), w = Math.max(1, X(b.t1) - X(b.t0));
+    if (X(b.t1) < 0 || x > W) return;
+    if (b.type === "travel") { g += `<rect x="${x}" y="104" width="${w}" height="8" rx="2" fill="var(--transit)" opacity=".85"><title>${esc(b.label)}</title></rect>`; return; }
+    const tall = b.type === "sleep" || b.type === "free";
+    const y = tall ? 40 : 30, h = tall ? 58 : 70;
+    const red = b.flags && b.flags.some(f => f.sev === "red");
+    const amber = b.flags && b.flags.some(f => f.sev === "amber");
+    const green = b.flags && b.flags.some(f => f.sev === "green");
+    const ref = b.ref ? `data-ref="${b.ref[0]},${b.ref[1]}"` : "";
+    g += `<g ${ref} style="cursor:${b.ref ? "pointer" : "default"}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${TYPECOL[b.type]}" opacity="${tall ? .9 : .92}" stroke="${red ? "var(--bad)" : "none"}" stroke-width="${red ? 2.5 : 0}"><title>${esc(b.label)} · ${fmt(b.t0)}–${fmt(b.t1)}</title></rect>`;
+    if (w > 46) {
+      const txtCol = (b.type === "sleep" || b.type === "free" || b.type === "hotel") ? "var(--muted)" : "#16101a";
+      const maxCh = Math.floor((w - 8) / 6.3);
+      const lab = b.label.length > maxCh ? b.label.slice(0, Math.max(0, maxCh - 1)) + "…" : b.label;
+      g += `<text x="${x + 4}" y="${y + 15}" font-size="11" font-weight="600" fill="${txtCol}" font-family="IBM Plex Sans" pointer-events="none">${esc(lab)}</text>`;
+      if (w > 70 && b.type !== "sleep") g += `<text x="${x + 4}" y="${y + 28}" font-size="10" fill="${txtCol}" opacity=".8" font-family="IBM Plex Mono" pointer-events="none">${fmtShort(b.t0)}</text>`;
+    }
+    const mk = red ? "var(--bad)" : amber ? "var(--warn)" : green ? "var(--good)" : null;
+    if (mk) g += `<path d="M${x + 2} ${y - 2} l6 -9 l6 9 z" fill="${mk}"/>`;
+    g += `</g>`;
+  }));
+  svg.setAttribute("viewBox", `0 0 ${W} ${Hh}`);
+  svg.innerHTML = g;
+}
+function setView(v0, v1) {
+  const b = tlBounds(); let w = clamp(v1 - v0, 120, b.max - b.min);
+  v0 = clamp(v0, b.min, b.max - w); TL.v0 = v0; TL.v1 = v0 + w; renderTimeline();
+}
+function zoomAt(f, cx) { const t = TL.v0 + (cx / TL.W) * (TL.v1 - TL.v0); const w = (TL.v1 - TL.v0) * f; setView(t - (cx / TL.W) * w, t - (cx / TL.W) * w + w); }
+
+/* ---------- faders ---------- */
+function fader(id, label, min, maxv, stepv, get, set, fmtv, hint, kind) {
+  return { id, label, min, max: maxv, step: stepv, get, set, fmtv, hint, kind };
+}
+const VIBE_F = VIBES.map(v => fader("f-" + v.k, v.label, 0, 100, 5, () => S.vibe[v.k], x => S.vibe[v.k] = x, x => x, v.hint, "rebuild"));
+const PACE_F = [
+  fader("f-pace", "Pace", 0, 100, 5, () => S.pace, x => S.pace = x, x => x < 30 ? "Chill" : x < 60 ? "Steady" : x < 85 ? "Full" : "Packed", "stops per day", "rebuild"),
+  fader("f-wake", "Wake up", H("06:30"), H("10:30"), 15, () => S.wake, x => S.wake = x, fmtShort, "Sat–Mon", "rebuild"),
+  fader("f-cur", "Back by", H("21:00"), H("26:00"), 15, () => S.curfew < H("05:00") ? S.curfew + DAY : S.curfew, x => S.curfew = x >= DAY ? x - DAY : x, fmtShort, "nightly cutoff", "rebuild"),
+  fader("f-nap", "Nap", 0, 120, 15, () => S.napLen, x => S.napLen = x, x => x ? x + "m" : "none", "back at hotel", "rebuild"),
+  fader("f-napat", "Nap at", H("12:30"), H("17:30"), 15, () => S.napAt, x => S.napAt = x, fmtShort, "Sat &amp; Sun", "rebuild"),
+  fader("f-bud", "Fun budget", 300, 2500, 50, () => S.budget, x => S.budget = x, x => "$" + x.toLocaleString(), "per couple", "rebuild")
+];
+const HOTEL_F = [
+  fader("f-rate", "Max / night", 120, 500, 10, () => S.maxRate, x => S.maxRate = x, x => "$" + x, "ranks hotels", "hotel"),
+  fader("f-smoke", "Smoke OK", 0, 100, 5, () => S.smokeTol, x => S.smokeTol = x, x => x < 20 ? "Hate it" : x < 60 ? "Some" : "Fine", "hotels + stops", "rebuild"),
+  fader("f-quiet", "Quiet ↔ Buzz", 0, 100, 5, () => 100 - S.quietPref, x => S.quietPref = 100 - x, x => x < 35 ? "Quiet" : x < 65 ? "Mix" : "Buzz", "ranks hotels", "hotel")
+];
+function renderFaders(el, list) {
+  el.innerHTML = list.map(f => `<div class="strip"><label for="${f.id}">${f.label}</label>
+    <div class="val" id="${f.id}-v">${f.fmtv(f.get())}</div>
+    <input class="fader" type="range" id="${f.id}" min="${f.min}" max="${f.max}" step="${f.step}" value="${f.get()}" aria-label="${f.label}">
+    <div class="hint">${f.hint}</div></div>`).join("");
+  list.forEach(f => {
+    const inp = document.getElementById(f.id);
+    inp.addEventListener("input", () => {
+      f.set(+inp.value); document.getElementById(f.id + "-v").textContent = f.fmtv(+inp.value);
+      if (f.kind === "hotel") { renderHotels(); return; }
+      debounce(() => { if (S.auto) rebuild(); else recompute(); }, 140);
+    });
+  });
+}
+let dT; function debounce(fn, ms) { clearTimeout(dT); dT = setTimeout(fn, ms); }
+
+/* ---------- interactions ---------- */
+function changeHotel(id, why) {
+  const prev = S.hotel; if (prev === id) return;
+  S.hotel = id; S.prevHotel = prev;
+  S.unlocks = unlocksFor(prev, id);
+  S.notice = why || `Re-timed your plan for ${hotel().name}.`;
+  recompute();
+}
+function manualEdit() { if (S.auto) { S.auto = false; } S.notice = null; recompute(); }
+document.addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  const t = e.target.closest("button,[data-ref],[data-hotel]"); if (!t) return;
+  const ds = t.dataset;
+  if (ds.area) {
+    if (S.area === ds.area) return;
+    S.area = ds.area;
+    const best = rankedHotels()[0];
+    changeHotel(best.id, `Moved home base to ${S.area === "dt" ? "Downtown / Arts District" : "the Strip"} (${best.name}). Your plan is kept as-is so you can see what breaks.`);
+  } else if (ds.hotel) changeHotel(ds.hotel);
+  else if (ds.date) { S.date = ds.date; S.notice = `Switched to ${dateObj().label}. Hours re-checked for the new dates.`; recompute(); }
+  else if (ds.out) { S.out = ds.out; S.notice = `Outbound flight changed: landing ${fmt(outObj().arr)}. Friday re-timed.`; setView(tlBounds().min, 4 * DAY); recompute(); }
+  else if (ds.back) { S.back = ds.back; S.notice = `Return flight changed to ${fmt(backObj().dep)}. Monday re-timed.`; recompute(); }
+  else if (ds.g) { S.group = +ds.g; recompute(); }
+  else if (ds.bag) { S.bags = ds.bag; recompute(); }
+  else if (ds.fare) { S.fareLevel = +ds.fare; recompute(); }
+  else if (t.id === "bannerRebuild" || t.id === "rebuildBtn") { S.auto = true; rebuild(); }
+  else if (t.id === "bannerDismiss") { S.notice = null; render(); }
+  else if (t.id === "zoomIn") zoomAt(0.6, TL.W / 2);
+  else if (t.id === "zoomOut") zoomAt(1 / 0.6, TL.W / 2);
+  else if (ds.jumpDay !== undefined) { const d = +ds.jumpDay; if (d < 0) { const b = tlBounds(); setView(b.min, b.max); } else setView(d * DAY + H("06:00"), d * DAY + H("26:00")); }
+  else if (ds.rm) { const [d, i] = ds.rm.split(",").map(Number); S.seq[d].splice(i, 1); manualEdit(); }
+  else if (ds.mv) { const [d, i, dir] = ds.mv.split(",").map(Number); const j = i + dir; const arr = S.seq[d]; if (j < 0 || j >= arr.length || arr[j].k === "checkin" || arr[i].k === "checkin") return; [arr[i], arr[j]] = [arr[j], arr[i]]; manualEdit(); }
+  else if (ds.addp) { const [id, d] = ds.addp.split(","); S.seq[+d].push({ k: "act", id }); S.focus = [+d, S.seq[+d].length - 1]; manualEdit(); scrollToItem(); }
+  else if (ds.addfree) { S.seq[+ds.addfree].push({ k: "free", dur: 45 }); manualEdit(); }
+  else if (ds.addnap) {
+    const d = +ds.addnap, at = d * DAY + S.napAt;
+    const hit = SIM.days[d].blocks.find(b => b.ref && b.type !== "travel" && b.t0 >= at);
+    const i = hit ? hit.ref[1] : S.seq[d].length;
+    S.seq[d].splice(i, 0, { k: "nap" }); manualEdit();
+  }
+  else if (ds.jump) { const f = SIM.flags.find(f => f.sev === ds.jump && f.idx >= 0); if (f) { S.focus = [f.day, f.idx]; renderDays(); scrollToItem(); } else if (ds.jump === "green") document.getElementById("unlocks").scrollIntoView({ behavior: "smooth", block: "center" }); }
+  else if (ds.ref) { const [d, i] = ds.ref.split(",").map(Number); S.focus = [d, i]; renderDays(); scrollToItem(); }
+});
+document.addEventListener("keydown", e => { const h = e.target.closest && e.target.closest(".hotel[data-hotel]"); if (h && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); h.click(); } });
+document.addEventListener("change", e => {
+  const s = e.target;
+  if (s.dataset.add && s.value !== "") { S.seq[+s.value].push({ k: "act", id: s.dataset.add }); S.unlocks = S.unlocks.filter(u => u.p.id !== s.dataset.add); S.focus = [+s.value, S.seq[+s.value].length - 1]; manualEdit(); scrollToItem(); }
+  if (s.id === "carToggle") { S.car = s.checked; if (S.auto) rebuild(); else { S.notice = S.car ? "Rental car on: drive times and parking replace rideshares." : "Rental car off."; recompute(); } }
+  if (s.id === "autoToggle") { S.auto = s.checked; if (S.auto) rebuild(); }
+});
+function scrollToItem() { if (!S.focus) return; const el = document.getElementById(`it-${S.focus[0]}-${S.focus[1]}`); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" }); }
+
+// timeline zoom/pan
+const box = document.getElementById("tlbox");
+box.addEventListener("wheel", e => { e.preventDefault(); const r = box.getBoundingClientRect(); if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { const dt = e.deltaX / TL.W * (TL.v1 - TL.v0); setView(TL.v0 + dt, TL.v1 + dt); } else zoomAt(e.deltaY > 0 ? 1.15 : 1 / 1.15, e.clientX - r.left); }, { passive: false });
+let drag = null; const pts = new Map();
+box.addEventListener("pointerdown", e => { pts.set(e.pointerId, e.clientX); if (pts.size === 1) drag = { x: e.clientX, v0: TL.v0, v1: TL.v1, moved: false }; else drag = { pinch: Math.abs([...pts.values()][0] - [...pts.values()][1]), v0: TL.v0, v1: TL.v1 }; box.setPointerCapture(e.pointerId); });
+box.addEventListener("pointermove", e => {
+  if (!drag || !pts.has(e.pointerId)) return; pts.set(e.pointerId, e.clientX);
+  if (drag.pinch && pts.size === 2) { const d = Math.abs([...pts.values()][0] - [...pts.values()][1]); const mid = ([...pts.values()][0] + [...pts.values()][1]) / 2 - box.getBoundingClientRect().left; const f = drag.pinch / Math.max(20, d); const tmid = drag.v0 + (mid / TL.W) * (drag.v1 - drag.v0); const w = (drag.v1 - drag.v0) * f; setView(tmid - (mid / TL.W) * w, tmid - (mid / TL.W) * w + w); return; }
+  const dx = e.clientX - drag.x; if (Math.abs(dx) > 3) { drag.moved = true; box.classList.add("drag"); }
+  const dt = -dx / TL.W * (drag.v1 - drag.v0); setView(drag.v0 + dt, drag.v1 + dt);
+});
+const endDrag = e => { pts.delete(e.pointerId); if (!pts.size) { box.classList.remove("drag"); setTimeout(() => drag = null, 0); } };
+box.addEventListener("pointerup", endDrag); box.addEventListener("pointercancel", endDrag);
+box.addEventListener("click", e => { if (drag && drag.moved) { e.stopPropagation(); } }, true);
+window.addEventListener("resize", () => debounce(renderTimeline, 100));
+
+/* ---------- boot ---------- */
+renderFaders(document.getElementById("vibeBank"), VIBE_F);
+renderFaders(document.getElementById("paceBank"), PACE_F);
+renderFaders(document.getElementById("hotelBank"), HOTEL_F);
+(function init() { S.hotel = rankedHotels()[0].id; const b = tlBounds(); TL.v0 = b.min; TL.v1 = b.max; rebuild(); })();
+window.__test = { S, build, simulate, PLACES, HOTELS, changeHotel, get SIM() { return SIM; } };
+</script>
+</body>
+</html>
