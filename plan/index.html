@@ -49,11 +49,15 @@
   .cover h1{font-size:clamp(34px,5.6vw,58px);font-weight:700;max-width:20ch}
   .cover h1 em{font-style:normal;color:var(--peach)}
   .cover .lede{font-size:clamp(17px,2.1vw,20px);max-width:56ch}
-  .askstrip{display:flex;flex-wrap:wrap;gap:0;margin-top:42px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--ink-2)}
-  .askstrip div{flex:1 1 170px;padding:18px 20px;border-right:1px solid var(--line)}
-  .askstrip div:last-child{border-right:none}
+  .askrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:42px;align-items:stretch}
+  .askstrip{display:grid;grid-template-columns:1fr 1fr;gap:1px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--line)}
+  .askstrip > div{background:var(--ink-2);padding:22px 24px;display:flex;flex-direction:column;justify-content:center}
+  .askshot{margin:0;position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);min-height:260px}
+  .askshot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+  .askshot figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 12px;background:linear-gradient(to top,rgba(11,11,12,.85),transparent);font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--cream-dim)}
+  @media (max-width:760px){.askrow{grid-template-columns:1fr}.askshot{min-height:0;aspect-ratio:4/3}}
   .askstrip .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-  .askstrip .v{font-family:var(--display);font-weight:700;font-size:27px;margin-top:5px;letter-spacing:-.025em}
+  .askstrip .v{font-family:var(--display);font-weight:700;font-size:clamp(27px,3.4vw,36px);margin-top:6px;letter-spacing:-.025em}
   .askstrip .f{font-size:12.5px;color:var(--mute);margin-top:3px}
   .stamp{font-family:var(--mono);font-size:11px;color:var(--mute);margin-top:26px;letter-spacing:.04em}
 </style>
@@ -62,11 +66,17 @@
     <img class="mark" src="logo.png" alt="Nice Creams">
     <h1>Greek frozen yogurt, on a route your <em>phone already knows</em>.</h1>
     <p class="lede">One truck in East Grand Rapids. Real soft-serve Greek yogurt built into flavor journeys, a service window people can plan their evening around, and an app that turns every cone into a data point about where the next one should be sold.</p>
-    <div class="askstrip">
+    <div class="askrow">
+      <div class="askstrip">
       <div><div class="k">Raising</div><div class="v num">$75,000</div><div class="f">every cost to open</div></div>
       <div><div class="k">Season revenue</div><div class="v num">$139,650</div><div class="f">at a mature list</div></div>
       <div><div class="k">Cash margin</div><div class="v num">37%</div><div class="f">before truck payback</div></div>
       <div><div class="k">Break-even</div><div class="v num">661</div><div class="f">app subscribers</div></div>
+    </div>
+      <figure class="askshot">
+        <img src="img/handoff.jpg" alt="A Nice Creams cup of Greek frozen yogurt with strawberries, granola, chocolate and pistachio drizzle, handed across the truck's service counter">
+        <figcaption>At the window &middot; concept rendering</figcaption>
+      </figure>
     </div>
     <p class="stamp">Joshua Keys &amp; Russ Hopkinson &middot; realnicecreams.com &middot; Projections, not guarantees</p>
   </div>
@@ -170,7 +180,10 @@
   .logos .gl.here{color:var(--peach);margin-top:22px}
   .lw{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
   .lw > div{background:var(--ink-2);min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:18px 14px;text-align:center}
-  .lw img{max-width:120px;max-height:46px;object-fit:contain;display:block}
+  .lw img{max-width:150px;max-height:58px;object-fit:contain;display:block}
+  .lw.brands > div{background:var(--cream);min-height:150px;gap:12px}
+  .lw.brands img.round{width:96px;height:96px;max-width:none;max-height:none}
+  .lw.brands .ct{color:#7A6E62}
   .lw .nm{font-family:var(--display);font-weight:600;font-size:19px;letter-spacing:-.01em;line-height:1.1}
   .lw .ct{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
   .lw.local > div{background:var(--ink)}
@@ -214,7 +227,7 @@
 
     <div class="wave">
       <div class="wrow"><span class="city">Los Angeles</span><span class="shops">Go Greek, Myka, Nudes. The Los Angeles Times called it the epicenter, and the crowd proteinmaxxers.</span><span class="when">Oct 2026</span></div>
-      <div class="wrow"><span class="city">New York</span><span class="shops">Mimi&rsquo;s, Birdie&rsquo;s, Myka, Go Greek. Fox News found Gen Z using a froyo shop as a neighborhood bar on Thanksgiving Eve.</span><span class="when">Nov 2026</span></div>
+      <div class="wrow"><span class="city">New York</span><span class="shops">Mythos, Mimi&rsquo;s, Birdie&rsquo;s, Myka, Go Greek. Fox News found Gen Z using a froyo shop as a neighborhood bar on Thanksgiving Eve.</span><span class="when">Nov 2026</span></div>
       <div class="wrow"><span class="city">Chicago</span><span class="shops">Nova in the West Loop and Mikono, which grew out of a pop-up. &ldquo;Chicago&rsquo;s hottest sweet treat.&rdquo;</span><span class="when">Aug 2026</span></div>
       <div class="wrow"><span class="city">Miami</span><span class="shops">Myka, Meli, Go Greek and 16 Handles all at once. &ldquo;Miami is in its frozen yogurt era again.&rdquo;</span><span class="when">Sep 2026</span></div>
       <div class="wrow here"><span class="city">Grand Rapids</span><span class="shops">Pump House, Sweet Yo&rsquo;s, TopThis, Peachwave. Every one of them the 2010s self-serve format. Not a single Greek frozen yogurt anywhere in West Michigan.</span><span class="when">Today</span></div>
@@ -222,7 +235,12 @@
 
         <div class="logos">
       <p class="gl">Leading the Greek comeback</p>
-      <div class="lw"><div><span class="nm">Go Greek</span><span class="ct">LA &middot; NY &middot; Miami</span></div><div><span class="nm">Myka</span><span class="ct">LA &middot; NY &middot; Miami</span></div><div><span class="nm">Nudes</span><span class="ct">Los Angeles</span></div><div><span class="nm">Mimi&rsquo;s</span><span class="ct">New York</span></div><div><span class="nm">Birdie&rsquo;s</span><span class="ct">New York</span></div><div><span class="nm">Nova</span><span class="ct">Chicago</span></div><div><span class="nm">Mikono</span><span class="ct">Chicago</span></div><div><span class="nm">Meli</span><span class="ct">Miami</span></div></div>
+      <div class="lw brands">
+        <div><img class="round" src="img/logos/gogreek.png" alt="Go Greek Yogurt"><span class="ct">LA &middot; NY &middot; Miami</span></div>
+        <div><img class="round" src="img/logos/myka.png" alt="Myka Greek Frozen Yogurt"><span class="ct">Madrid &middot; Miami</span></div>
+        <div><img src="img/logos/mythos.png" alt="Mythos Greek Frozen Yogurt"><span class="ct">New York &middot; Toronto</span></div>
+        <div><img src="img/logos/mikono.png" alt="Mikono frozen Greek yogurt" style="max-width:170px;max-height:80px"><span class="ct">Chicago</span></div>
+      </div>
       <p class="gl here">Grand Rapids today &middot; all 2010s self-serve</p>
       <div class="lw local"><div><span class="nm">Pump House</span><span class="ct">Self-serve</span></div><div><span class="nm">Sweet Yo&rsquo;s</span><span class="ct">Self-serve</span></div><div><span class="nm">TopThis</span><span class="ct">Self-serve</span></div><div><span class="nm">Peachwave</span><span class="ct">Self-serve</span></div></div>
     </div>
@@ -252,6 +270,8 @@
       .gal .d,.band .d{font-size:12.5px;color:var(--mute);line-height:1.5}
       .band{margin-top:14px}
       .band img{width:100%;aspect-ratio:16/7;object-fit:cover;object-position:center 46%;display:block}
+      .band.flight{margin-top:22px}
+      .band.flight img{aspect-ratio:2000/596;object-position:center}
     </style>
     <div class="gal">
       <figure>
@@ -270,6 +290,11 @@
     <figure class="band">
       <img src="img/two.jpg" alt="Two black Nice Creams cups held side by side, one with granola, strawberry and caramel, the other with matcha, chocolate pearls and dark drizzle">
       <figcaption><span class="t">Two people, two builds</span><span class="d">The topping rail is what turns one order into two, and what makes the cup worth photographing. Every build above starts from the same two taps plus the twist.</span></figcaption>
+    </figure>
+
+    <figure class="band flight">
+      <img src="img/flight.jpg" alt="A flight of four Nice Creams cups in a black carrier: toasted coconut with chocolate and almond, strawberry and raspberry with white chocolate, a&ccedil;a&iacute; with blueberries and blackberries, and pistachio with baklava and pomegranate">
+      <figcaption><span class="t">A flight of four</span><span class="d">One carrier, four journeys, so a table can share and argue about favorites. Pistachio and baklava on the end.</span></figcaption>
     </figure>
 
     <div class="flavors">
