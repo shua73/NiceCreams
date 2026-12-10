@@ -152,10 +152,16 @@
   .bignum .t{flex:1;min-width:230px}
   .bignum .t b{display:block;font-family:var(--display);font-weight:600;font-size:19px;margin-bottom:5px}
   .bignum .t span{font-size:13.5px;color:var(--cream-dim);line-height:1.5}
-  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:14px}
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:14px}
   .tiles > div{background:var(--ink-2);padding:19px 20px}
   .tiles .v{font-family:var(--display);font-weight:700;font-size:30px;letter-spacing:-.03em;line-height:1}
   .tiles .l{font-size:12.5px;color:var(--mute);margin-top:7px;line-height:1.45}
+  .tiles > div.brandcell{grid-column:span 2;background:var(--cream);padding:16px 20px 14px;display:flex;flex-direction:column;justify-content:center}
+  .brandcell .bl{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#7A6E62;margin-bottom:10px}
+  .brandcell .row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:center;justify-items:center}
+  .brandcell img{max-width:100%;max-height:52px;object-fit:contain;display:block}
+  .brandcell img.round{width:64px;height:64px;max-height:none}
+  @media (max-width:620px){.tiles{grid-template-columns:repeat(2,1fr)}.tiles > div.brandcell{grid-column:span 2}}
   .cyclecard{margin-top:14px;border:1px solid var(--line);border-radius:14px;background:var(--ink-2);padding:20px 18px 12px;overflow-x:auto}
   .cyclecard svg{min-width:600px;width:100%;height:auto;display:block}
   .wave{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
@@ -177,7 +183,7 @@
   @media (max-width:620px){.wrow{grid-template-columns:1fr;gap:4px}}
   .logos{margin-top:26px}
   .logos .gl{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
-  .logos .gl.here{color:var(--peach);margin-top:22px}
+  .logos .gl.here{color:var(--peach);margin-top:0}
   .lw{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
   .lw > div{background:var(--ink-2);min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:18px 14px;text-align:center}
   .lw img{max-width:150px;max-height:58px;object-fit:contain;display:block}
@@ -206,6 +212,15 @@
       <div><div class="v num">74</div><div class="l">People ahead of a New York Times writer in line at Myka in Manhattan</div></div>
       <div><div class="v num">$30</div><div class="l">What a cup reaches at the busiest shops, per Bloomberg</div></div>
       <div><div class="v num">2&times;</div><div class="l">The protein of regular yogurt, because Greek yogurt is strained</div></div>
+      <div class="brandcell">
+        <div class="bl">Leading the Greek comeback</div>
+        <div class="row">
+          <img class="round" src="img/logos/gogreek.png" alt="Go Greek Yogurt">
+          <img class="round" src="img/logos/myka.png" alt="Myka Greek Frozen Yogurt">
+          <img src="img/logos/mythos.png" alt="Mythos Greek Frozen Yogurt">
+          <img src="img/logos/mikono.png" alt="Mikono frozen Greek yogurt">
+        </div>
+      </div>
     </div>
 
     <div class="cyclecard">
@@ -234,13 +249,6 @@
     </div>
 
         <div class="logos">
-      <p class="gl">Leading the Greek comeback</p>
-      <div class="lw brands">
-        <div><img class="round" src="img/logos/gogreek.png" alt="Go Greek Yogurt"><span class="ct">LA &middot; NY &middot; Miami</span></div>
-        <div><img class="round" src="img/logos/myka.png" alt="Myka Greek Frozen Yogurt"><span class="ct">Madrid &middot; Miami</span></div>
-        <div><img src="img/logos/mythos.png" alt="Mythos Greek Frozen Yogurt"><span class="ct">New York &middot; Toronto</span></div>
-        <div><img src="img/logos/mikono.png" alt="Mikono frozen Greek yogurt" style="max-width:170px;max-height:80px"><span class="ct">Chicago</span></div>
-      </div>
       <p class="gl here">Grand Rapids today &middot; all 2010s self-serve</p>
       <div class="lw local"><div><span class="nm">Pump House</span><span class="ct">Self-serve</span></div><div><span class="nm">Sweet Yo&rsquo;s</span><span class="ct">Self-serve</span></div><div><span class="nm">TopThis</span><span class="ct">Self-serve</span></div><div><span class="nm">Peachwave</span><span class="ct">Self-serve</span></div></div>
     </div>
