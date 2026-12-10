@@ -802,23 +802,49 @@
   .road p{font-size:13.5px;color:var(--cream-dim);line-height:1.55}
   .road .when{font-family:var(--mono);font-size:11.5px;color:var(--mute);margin-top:11px}
   .closing{margin-top:56px;padding:34px 0 0;border-top:1px solid var(--line);text-align:center}
-  .closing p{font-family:var(--display);font-size:clamp(19px,2.6vw,25px);color:var(--cream);max-width:30ch;margin:0 auto;line-height:1.3}
+  .closing p{font-family:var(--display);font-size:clamp(19px,2.6vw,25px);color:var(--cream);max-width:34ch;margin:0 auto;line-height:1.3}
+  .closing p.kick{margin-top:16px;font-size:clamp(16px,2vw,19px);color:var(--peach)}
+  .origin{margin-top:30px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}
+  .origin > div{border:1px solid var(--line);border-radius:14px;padding:24px 26px;background:var(--ink-2)}
+  .origin .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--aegean);margin-bottom:10px}
+  .origin p{font-size:15px;color:var(--cream-dim);line-height:1.65}
+  .origin p+p{margin-top:12px}
+  .origin q{display:block;font-family:var(--display);font-size:19px;line-height:1.35;color:var(--cream);quotes:none;margin:14px 0 14px;padding-left:14px;border-left:2px solid var(--aegean)}
+  .origin .hi{border-color:var(--peach);background:linear-gradient(180deg,rgba(240,182,146,.08),var(--ink-2) 50%)}
+  @media (max-width:760px){.origin{grid-template-columns:1fr}}
   footer{padding:40px 0 64px;font-size:12px;color:var(--mute);line-height:1.7;text-align:center}
   footer b{color:var(--cream-dim);font-weight:500}
 </style>
 <section>
   <div class="wrap">
-    <span class="eyebrow">12 &middot; What comes after</span>
-    <h2>One truck is the experiment, not the plan.</h2>
-    <p class="lede">Each step is funded by the one before it and decided by data the previous step produced. Nothing below is in the numbers an investor is being asked to underwrite.</p>
-    <div class="road">
-      <div><div class="ph">Now</div><h3>One truck, East Grand Rapids</h3><p>Prove the turnout rate, learn which blocks and hours convert, build the list past 661.</p><div class="when">Season one</div></div>
-      <div><div class="ph">Next</div><h3>Mornings and events</h3><p>School-year pre-order pickup and private bookings fill the shoulder hours the evening route leaves empty.</p><div class="when">Season two</div></div>
-      <div><div class="ph">Then</div><h3>A second truck</h3><p>Only once one territory's data shows demand the first truck is turning away. The list tells us where.</p><div class="when">Season three</div></div>
-      <div><div class="ph">Later</div><h3>A standing shop</h3><p>Open where subscribers already cluster, with a year of purchase data saying it will work before the lease is signed.</p><div class="when">Beyond</div></div>
+    <span class="eyebrow">12 &middot; Why a truck, and what comes after</span>
+    <h2>We started out looking at storefronts.</h2>
+    <p class="lede">The truck is not the destination. It is the cheapest, fastest way to learn who our customers are before we build them a place to come back to.</p>
+
+    <div class="origin">
+      <div>
+        <div class="k">How it started</div>
+        <p>Nice Creams began on a walk through Gaslight Village, looking at empty storefronts. We sat down to think it through, and one of us asked what we would tell someone who came to us with this exact idea.</p>
+        <q>Start small. Learn the audience. Build a following. Then scale it.</q>
+        <p>We both said it, almost word for word. It is the advice we have given clients for years, so we took it. We do not have the capital or the bandwidth for a full store yet, and we would rather not guess at one.</p>
+      </div>
+      <div class="hi">
+        <div class="k">What scales</div>
+        <p>Nobody builds a national business out of a fleet of ice cream trucks. What scales is the froyo and the experience around it.</p>
+        <p>Every cup the truck sells tells us which flavors people cross town for, what they photograph, and how they like to order. That becomes the brief for a brick-and-mortar Nice Creams designed around what customers have already shown us matters, and repeatable enough to open again, and eventually to franchise.</p>
+      </div>
     </div>
+
+    <div class="road">
+      <div><div class="ph">Now</div><h3>One truck, East Grand Rapids</h3><p>Prove the turnout rate, learn which flavors, blocks and hours win, and build the list past 661.</p><div class="when">Season one</div></div>
+      <div><div class="ph">Next</div><h3>Mornings and events</h3><p>School-year pre-order pickup and private bookings fill the shoulder hours the evening route leaves empty.</p><div class="when">Season two</div></div>
+      <div><div class="ph">Then</div><h3>A front door</h3><p>More trucks or a first shop, whichever the list points to. Opened where subscribers already cluster, with purchase data saying it will work before a lease is signed.</p><div class="when">When the data says so</div></div>
+      <div><div class="ph">Later</div><h3>A shop built to repeat</h3><p>The flavors, the experience and the app, packaged as a format that opens again in the next city, and that a franchise partner can grow.</p><div class="when">Beyond</div></div>
+    </div>
+    <p style="margin-top:18px;font-size:13.5px;color:var(--mute);max-width:70ch">Each step is funded by the one before it and decided by data the previous step produced. Nothing past season one is in the numbers an investor is being asked to underwrite.</p>
     <div class="closing">
-      <p>Nobody misses the ice cream truck. They miss knowing it was coming.</p>
+      <p>Nobody misses the ice cream truck.<br>They miss knowing it was coming.</p>
+      <p class="kick">The truck brings that feeling back. The froyo is why they&rsquo;ll follow us through a front door.</p>
     </div>
   </div>
 </section>
