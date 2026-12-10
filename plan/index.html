@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nice Creams Business Plan</title>
-<meta name="claude:search" content="Business plan and investment memo for Nice Creams, a Greek frozen yogurt truck starting with one vehicle in East Grand Rapids, Michigan. Covers the product, the app-driven subscriber flywheel, unit economics at $8.75 a cup, a season ramp to break-even, two capital scenarios at $53,900 and $73,500, and three investor structures compared against selling a third of the equity. Reads like a founder pitch deck rendered as a single scrolling page.">
+<meta name="claude:search" content="Business plan and investment memo for Nice Creams, a Greek frozen yogurt truck starting with one vehicle in East Grand Rapids, Michigan. Covers the product, the app-driven subscriber flywheel, unit economics at $8.75 a cup, a season ramp to break-even, three fully costed launch options from $67,350 to $86,950 with a $75,000 ask, and three investor structures compared against selling a third of the equity. Reads like a founder pitch deck rendered as a single scrolling page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -45,7 +45,7 @@
      radial-gradient(900px 520px at 78% -10%, rgba(240,182,146,.16), transparent 62%),
      radial-gradient(700px 500px at 0% 110%, rgba(110,159,181,.12), transparent 60%), var(--ink)}
   .cover .wrap{padding-top:56px;padding-bottom:64px}
-  .mark{max-width:400px;margin:-10px 0 24px}
+  .mark{width:min(440px,78%);height:auto;margin:6px 0 34px}
   .cover h1{font-size:clamp(34px,5.6vw,58px);font-weight:700;max-width:20ch}
   .cover h1 em{font-style:normal;color:var(--peach)}
   .cover .lede{font-size:clamp(17px,2.1vw,20px);max-width:56ch}
@@ -63,10 +63,10 @@
     <h1>Greek frozen yogurt, on a route your <em>phone already knows</em>.</h1>
     <p class="lede">One truck in East Grand Rapids. Real soft-serve Greek yogurt built into flavor journeys, a service window people can plan their evening around, and an app that turns every cone into a data point about where the next one should be sold.</p>
     <div class="askstrip">
-      <div><div class="k">Raising</div><div class="v num">$70,000</div><div class="f">one truck, fully equipped</div></div>
+      <div><div class="k">Raising</div><div class="v num">$75,000</div><div class="f">every cost to open</div></div>
       <div><div class="k">Season revenue</div><div class="v num">$139,650</div><div class="f">at a mature list</div></div>
       <div><div class="k">Cash margin</div><div class="v num">37%</div><div class="f">before truck payback</div></div>
-      <div><div class="k">Break-even</div><div class="v num">687</div><div class="f">app subscribers</div></div>
+      <div><div class="k">Break-even</div><div class="v num">661</div><div class="f">app subscribers</div></div>
     </div>
     <p class="stamp">Joshua Keys &amp; Russ Hopkinson &middot; realnicecreams.com &middot; Projections, not guarantees</p>
   </div>
@@ -101,10 +101,6 @@
     <span class="eyebrow">01 &middot; The gap</span>
     <h2>The ice cream truck never got better.</h2>
     <p class="lede">Everyone has the same memory and the same complaints. The format has not been rethought in forty years, and nobody has treated it as a premium product business.</p>
-    <figure class="oldtruck">
-      <img src="img/oldtruck.jpg" alt="A worn white ice cream truck parked on a residential street, covered in faded novelty-bar decals, a hand-written cash only sign in the window and a generator strapped to the roof" loading="lazy">
-      <figcaption>The truck everyone remembers &middot; concept rendering</figcaption>
-    </figure>
     <div class="gap-grid">
       <div><span class="n">01</span><h3>You never know</h3><p>No schedule, no route, no notice. You hear the chime and run, or you miss it entirely. Nothing to plan around.</p></div>
       <div><span class="n">02</span><h3>Cash only</h3><p>A generation that does not carry cash is turned away at the window, every single stop.</p></div>
@@ -114,6 +110,10 @@
     <div class="answer">
       <p>Nice Creams is the same convenience with none of that: real Greek frozen yogurt swirled to order, a truck people are proud to be photographed at, card and phone payment at a kiosk, and an app that tells you we are four minutes away.</p>
     </div>
+    <figure class="oldtruck">
+      <img src="img/oldtruck.jpg" alt="A worn white ice cream truck parked on a residential street, covered in faded novelty-bar decals, a hand-written cash only sign in the window and a generator strapped to the roof" loading="lazy">
+      <figcaption>Not us &middot; the ice cream truck as everyone remembers it</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -165,6 +165,17 @@
   .srcline a{color:var(--mute);text-decoration:underline;text-underline-offset:2px}
   .srcline a:hover{color:var(--peach)}
   @media (max-width:620px){.wrow{grid-template-columns:1fr;gap:4px}}
+  .logos{margin-top:26px}
+  .logos .gl{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 10px}
+  .logos .gl.here{color:var(--peach);margin-top:22px}
+  .lw{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .lw > div{background:var(--ink-2);min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:18px 14px;text-align:center}
+  .lw img{max-width:120px;max-height:46px;object-fit:contain;display:block}
+  .lw .nm{font-family:var(--display);font-weight:600;font-size:19px;letter-spacing:-.01em;line-height:1.1}
+  .lw .ct{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+  .lw.local > div{background:var(--ink)}
+  .lw.local .nm{color:var(--cream-dim)}
+  @media (max-width:620px){.lw{grid-template-columns:repeat(2,1fr)}}
 </style>
 <section>
   <div class="wrap">
@@ -209,9 +220,16 @@
       <div class="wrow here"><span class="city">Grand Rapids</span><span class="shops">Pump House, Sweet Yo&rsquo;s, TopThis, Peachwave. Every one of them the 2010s self-serve format. Not a single Greek frozen yogurt anywhere in West Michigan.</span><span class="when">Today</span></div>
     </div>
 
+        <div class="logos">
+      <p class="gl">Leading the Greek comeback</p>
+      <div class="lw"><div><span class="nm">Go Greek</span><span class="ct">LA &middot; NY &middot; Miami</span></div><div><span class="nm">Myka</span><span class="ct">LA &middot; NY &middot; Miami</span></div><div><span class="nm">Nudes</span><span class="ct">Los Angeles</span></div><div><span class="nm">Mimi&rsquo;s</span><span class="ct">New York</span></div><div><span class="nm">Birdie&rsquo;s</span><span class="ct">New York</span></div><div><span class="nm">Nova</span><span class="ct">Chicago</span></div><div><span class="nm">Mikono</span><span class="ct">Chicago</span></div><div><span class="nm">Meli</span><span class="ct">Miami</span></div></div>
+      <p class="gl here">Grand Rapids today &middot; all 2010s self-serve</p>
+      <div class="lw local"><div><span class="nm">Pump House</span><span class="ct">Self-serve</span></div><div><span class="nm">Sweet Yo&rsquo;s</span><span class="ct">Self-serve</span></div><div><span class="nm">TopThis</span><span class="ct">Self-serve</span></div><div><span class="nm">Peachwave</span><span class="ct">Self-serve</span></div></div>
+    </div>
+
     <div class="why">
       <div><h3>Protein, not penance</h3><p>Straining doubles the protein and cuts the sugar. It lands squarely in the middle of how people are eating right now, without being a health food.</p></div>
-      <div><h3>It tastes like something</h3><p>A tart cultured base carries honey, pistachio, sour cherry and olive oil. Vanilla ice cream cannot do that, which is why the menus got interesting.</p></div>
+      <div><h3>It tastes like something</h3><p>A tart cultured base carries blood orange, olive oil, dark chocolate and pistachio. Vanilla ice cream cannot do that, which is why the menus got interesting.</p></div>
       <div><h3>People photograph it</h3><p>Premium toppings on a dense swirl is a product that markets itself, for free, from the hand of whoever just bought one.</p></div>
     </div>
 
@@ -255,9 +273,10 @@
     </figure>
 
     <div class="flavors">
-      <div><div class="j">Journey &middot; Aegean</div><h3>Honey, thyme, pistachio</h3><p>Tart base, wildflower honey ribbon, cracked pistachio praline and a pinch of sea salt. The pairing that proves yogurt is not vanilla.</p></div>
-      <div><div class="j">Journey &middot; Orchard</div><h3>Sour cherry, bay, almond</h3><p>Michigan cherry cooked down with bay leaf, folded through the swirl, toasted almond on top. Seasonal and local by default.</p></div>
-      <div><div class="j">Twist &middot; Classic</div><h3>Strawberries and cream</h3><p>The one everyone orders, done with macerated fruit instead of syrup. Every journey menu needs an anchor people already trust.</p></div>
+      <div><div class="j">Journey &middot; Bright</div><h3>Blood orange, olive oil, sea salt</h3><p>Candied blood orange folded through the tart base, a thread of peppery olive oil, a few flakes of salt. It opens bright, turns silky, and finishes clean.</p></div>
+      <div><div class="j">Journey &middot; Bittersweet</div><h3>Dark chocolate, black cherry, espresso</h3><p>Michigan black cherries cooked down nearly to jam, bittersweet chocolate shaved over the top, a dusting of espresso. A little bitter, mostly indulgent, best eaten slowly.</p></div>
+      <div><div class="j">Journey &middot; Dubai</div><h3>Pistachio, kataifi, milk chocolate</h3><p>Pistachio cream, toasted shredded kataifi for the crackle, milk chocolate shavings. The bar the internet lined up for, rebuilt as a swirl.</p></div>
+      <div><div class="j">Journey &middot; Baklava</div><h3>Halva, tahini, honeyed walnut</h3><p>Crumbled sesame halva, a slow ribbon of tahini caramel, walnut baklava crumble soaked in orange-blossom honey. Rich enough to share, though nobody does.</p></div>
     </div>
     <p style="margin-top:20px;font-size:13.5px;color:var(--mute)">Two flavors plus the twist, swirled to order, with a build-your-own topping rail. The menu rotates on what the app says is selling, where.</p>
   </div>
@@ -279,31 +298,28 @@
     <p class="lede">An all-aluminum Grumman Olson body on a GM P-series chassis. The body does not rust, the drivetrain is a small-block V8 any shop can service, and the shell takes a wrap beautifully. Everything inside is chosen so the window never stops moving.</p>
 
     <div class="plan-wrap">
-      <svg viewBox="0 0 900 352" role="img" aria-label="Floor plan. Outside on the curb: the ordering kiosk on a stand and the daylight LED menu mounted on the curb wall, facing the line. Inside: cab at the front, then along the curb wall the soft-serve machine and topping rail at the service window, the POS and ticket printer, and the three-compartment sink. Along the street wall: backup machine, freezer, cooler and water tanks. Generator enclosed at the rear. The street side is sealed.">
+      <svg viewBox="0 0 900 352" role="img" aria-label="Floor plan. Outside on the curb: a slim ordering kiosk that slides out of the truck wall ahead of the service window, and a thin daylight LED menu mounted flat on the curb wall after it, facing the line. Inside: cab at the front, then along the curb wall the soft-serve machine and topping rail at the service window, the POS and ticket printer, and the three-compartment sink. Along the street wall: space for a backup machine and freezer, added in season two, then the cooler and water tanks. Generator enclosed at the rear. The street side is sealed.">
         <defs>
           <pattern id="hatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="7" stroke="#3A3A3F" stroke-width="2"/></pattern>
         </defs>
 
-        <text x="150" y="14" font-family="DM Mono, monospace" font-size="10.5" fill="#8C847C" letter-spacing="1.3">OUTSIDE &middot; WHAT THE CUSTOMER TOUCHES</text>
-        <rect x="150" y="22" width="560" height="56" rx="10" fill="none" stroke="#3A3A3F" stroke-width="1.3" stroke-dasharray="6 5"/>
+        <text x="150" y="30" font-family="DM Mono, monospace" font-size="10.5" fill="#8C847C" letter-spacing="1.3">OUTSIDE &middot; WHAT THE CUSTOMER TOUCHES</text>
 
-        <g><circle cx="58" cy="44" r="7" fill="#2A2A2E"/><circle cx="78" cy="44" r="7" fill="#2A2A2E"/><circle cx="98" cy="44" r="7" fill="#2A2A2E"/><circle cx="118" cy="44" r="7" fill="#3A3A3F"/>
-        <text x="58" y="68" font-family="DM Mono, monospace" font-size="10" fill="#8C847C">THE LINE</text>
-        <path d="M132 44 L146 44" stroke="#3A3A3F" stroke-width="1.4" stroke-dasharray="3 3"/></g>
+        <g><circle cx="58" cy="84" r="7" fill="#2A2A2E"/><circle cx="78" cy="84" r="7" fill="#2A2A2E"/><circle cx="98" cy="84" r="7" fill="#2A2A2E"/><circle cx="118" cy="84" r="7" fill="#3A3A3F"/>
+        <text x="58" y="66" font-family="DM Mono, monospace" font-size="10" fill="#8C847C">THE LINE</text>
+        <path d="M132 84 L190 84" stroke="#3A3A3F" stroke-width="1.4" stroke-dasharray="3 3"/></g>
 
-        <rect x="176" y="32" width="146" height="38" rx="7" fill="#1D1D20" stroke="#6E9FB5" stroke-width="1.5"/>
-        <text x="249" y="49" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="12.5" font-weight="600" fill="#F6E8D7">Ordering kiosk</text>
-        <text x="249" y="63" text-anchor="middle" font-family="DM Mono, monospace" font-size="10" fill="#8C847C">on a stand, card + tap</text>
+        <rect x="198" y="64" width="73" height="38" rx="6" fill="#1D1D20" stroke="#6E9FB5" stroke-width="1.5"/>
+        <text x="234.5" y="80" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="12.5" font-weight="600" fill="#F6E8D7">Kiosk</text>
+        <text x="234.5" y="94" text-anchor="middle" font-family="DM Mono, monospace" font-size="9.5" fill="#8C847C">slides out</text>
+        <path d="M204 52 L204 60 M200 56 L204 52 L208 56 M265 52 L265 60 M261 56 L265 52 L269 56" stroke="#6E9FB5" stroke-width="1.2" fill="none" stroke-linecap="round"/>
 
-        <rect x="486" y="32" width="200" height="38" rx="7" fill="#1D1D20" stroke="#F0B692" stroke-width="1.5"/>
-        <text x="586" y="49" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="12.5" font-weight="600" fill="#F6E8D7">Daylight LED menu</text>
-        <text x="586" y="63" text-anchor="middle" font-family="DM Mono, monospace" font-size="10" fill="#8C847C">mounted on the curb wall</text>
+        <rect x="284" y="94" width="194" height="11" rx="4" fill="#F0B692"/>
+        <text x="381" y="88" text-anchor="middle" font-family="DM Mono, monospace" font-size="10.5" fill="#F0B692" letter-spacing="1.2">SERVICE WINDOW</text>
 
-        <path d="M249 70 L249 94" stroke="#6E9FB5" stroke-width="1.2" stroke-dasharray="3 3"/>
-        <path d="M586 70 L586 100" stroke="#F0B692" stroke-width="1.2" stroke-dasharray="3 3"/>
-
-        <rect x="212" y="94" width="266" height="11" rx="4" fill="#F0B692"/>
-        <text x="345" y="90" text-anchor="middle" font-family="DM Mono, monospace" font-size="10.5" fill="#F0B692" letter-spacing="1.2">SERVICE WINDOW</text>
+        <rect x="492" y="100" width="222" height="5" rx="2" fill="#F6E8D7"/>
+        <text x="603" y="79" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="12.5" font-weight="600" fill="#F6E8D7">Daylight LED menu</text>
+        <text x="603" y="93" text-anchor="middle" font-family="DM Mono, monospace" font-size="10" fill="#8C847C">flat on the curb wall</text>
 
         <rect x="38" y="105" width="824" height="186" rx="12" fill="#141416" stroke="#3A3A3F" stroke-width="1.6"/>
         <rect x="38" y="105" width="152" height="186" rx="12" fill="url(#hatch)" opacity=".5"/>
@@ -328,11 +344,11 @@
 
         <rect x="212" y="209" width="128" height="62" rx="7" fill="#1D1D20" stroke="#D4785C" stroke-width="1.4" stroke-dasharray="5 4"/>
         <text x="276" y="235" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="12.5" font-weight="600" fill="#F6E8D7">Backup machine</text>
-        <text x="276" y="252" text-anchor="middle" font-family="DM Mono, monospace" font-size="10.5" fill="#D4785C">cut in lean build</text>
+        <text x="276" y="252" text-anchor="middle" font-family="DM Mono, monospace" font-size="10.5" fill="#D4785C">season two</text>
 
-        <rect x="350" y="209" width="104" height="62" rx="7" fill="#1D1D20" stroke="#3A3A3F" stroke-width="1.4"/>
+        <rect x="350" y="209" width="104" height="62" rx="7" fill="#1D1D20" stroke="#D4785C" stroke-width="1.4" stroke-dasharray="5 4"/>
         <text x="402" y="235" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="12.5" font-weight="600" fill="#F6E8D7">Freezer</text>
-        <text x="402" y="252" text-anchor="middle" font-family="DM Mono, monospace" font-size="10.5" fill="#8C847C">pre-made</text>
+        <text x="402" y="252" text-anchor="middle" font-family="DM Mono, monospace" font-size="10.5" fill="#D4785C">season two</text>
 
         <rect x="464" y="209" width="104" height="62" rx="7" fill="#1D1D20" stroke="#3A3A3F" stroke-width="1.4"/>
         <text x="516" y="235" text-anchor="middle" font-family="Instrument Sans, sans-serif" font-size="12.5" font-weight="600" fill="#F6E8D7">Cooler</text>
@@ -353,8 +369,8 @@
     </div>
 
     <div class="spec">
-      <div><div class="s">DISPLAY</div><h3>Daylight-bright LED</h3><p>Mounted on the curb wall beside the window, facing the line. Readable in direct sun, and it changes by stop, by hour, by what is in the hopper.</p></div>
-      <div><div class="s">PAYMENT</div><h3>Kiosk on the curb</h3><p>Customers order and pay on a stand beside the window, not at it. The line keeps moving while the window finishes the cup in front of it.</p></div>
+      <div><div class="s">DISPLAY</div><h3>Daylight-bright LED</h3><p>A thin panel mounted flat on the curb wall beside the window, facing the line. Readable in direct sun, and it changes by stop, by hour, by what is in the hopper.</p></div>
+      <div><div class="s">PAYMENT</div><h3>Slide-out kiosk</h3><p>A slim kiosk slides out of the truck wall when the window opens and back in when it closes. Customers order and pay there, not at the window. The line keeps moving while the window finishes the cup in front of it.</p></div>
       <div><div class="s">SOUND</div><h3>Enclosed generator</h3><p>Acoustic baffling and a vertical stack, so exhaust and noise leave above the window instead of across the line.</p></div>
       <div><div class="s">FINISH</div><h3>Full vinyl wrap</h3><p>Black ground, cream script, the logo legible at forty feet. The truck is the billboard, so it gets the budget.</p></div>
     </div>
@@ -448,15 +464,16 @@
   .ramptable tr.be td{background:rgba(240,182,146,.07);color:var(--peach)}
   .ramptable tr.be td:first-child{color:var(--peach)}
   .neg{color:var(--rose)}
+  @media (max-width:620px){.ramptable th,.ramptable td{padding:8px 5px;font-size:12px}.ramptable th{font-size:9px;letter-spacing:.04em}}
 </style>
 <section>
   <div class="wrap">
     <span class="eyebrow">07 &middot; The ramp</span>
-    <h2>687 subscribers is the whole question.</h2>
-    <p class="lede">Profit is a straight line against list size, because the costs of opening the window are fixed and the margin on each cup is not. Below 687 subscribers the season loses money. Above it, every additional 100 people on the list is worth roughly $7,200 a year.</p>
+    <h2>661 subscribers is the whole question.</h2>
+    <p class="lede">Profit is a straight line against list size, because the costs of opening the window are fixed and the margin on each cup is not. Below 661 subscribers the season loses money. Above it, every additional 100 people on the list is worth roughly $7,200 a year.</p>
 
     <div class="chartcard">
-      <svg viewBox="0 0 900 358" role="img" aria-label="Annual profit against subscriber list size. The line crosses zero at 687 subscribers, reaches $36,946 at 1,200 subscribers and $94,432 at 2,000.">
+      <svg viewBox="0 0 900 358" role="img" aria-label="Annual profit against subscriber list size. The line crosses zero at 661 subscribers, reaches $39,406 at 1,200 subscribers and $96,892 at 2,000.">
         <line x1="70" y1="38.4" x2="876" y2="38.4" stroke="#2A2A2E"/>
         <line x1="70" y1="130.4" x2="876" y2="130.4" stroke="#2A2A2E"/>
         <line x1="70" y1="314.4" x2="876" y2="314.4" stroke="#2A2A2E"/>
@@ -465,21 +482,21 @@
         <text x="60" y="226" text-anchor="end" font-family="DM Mono, monospace" font-size="11" fill="#8C847C">$0</text>
         <text x="60" y="318" text-anchor="end" font-family="DM Mono, monospace" font-size="11" fill="#8C847C">&minus;$50k</text>
 
-        <polygon points="70,313.1 346.9,222.4 70,222.4" fill="#D4785C" opacity=".16"/>
-        <polygon points="346.9,222.4 876,48.6 876,222.4" fill="#F0B692" opacity=".13"/>
+        <polygon points="70,308.6 336.4,222.4 70,222.4" fill="#D4785C" opacity=".16"/>
+        <polygon points="336.4,222.4 876,44.1 876,222.4" fill="#F0B692" opacity=".13"/>
         <line x1="70" y1="222.4" x2="876" y2="222.4" stroke="#8C847C" stroke-width="1.3"/>
 
-        <line x1="346.9" y1="24" x2="346.9" y2="314.4" stroke="#F0B692" stroke-width="1.2" stroke-dasharray="4 4"/>
-        <line x1="70" y1="313.1" x2="876" y2="48.6" stroke="#F0B692" stroke-width="3" stroke-linecap="round"/>
+        <line x1="336.4" y1="24" x2="336.4" y2="314.4" stroke="#F0B692" stroke-width="1.2" stroke-dasharray="4 4"/>
+        <line x1="70" y1="308.6" x2="876" y2="44.1" stroke="#F0B692" stroke-width="3" stroke-linecap="round"/>
 
-        <circle cx="346.9" cy="222.4" r="6" fill="#0B0B0C" stroke="#F0B692" stroke-width="2.6"/>
-        <text x="356" y="242" font-family="DM Mono, monospace" font-size="12" fill="#F0B692">break-even &middot; 687</text>
+        <circle cx="336.4" cy="222.4" r="6" fill="#0B0B0C" stroke="#F0B692" stroke-width="2.6"/>
+        <text x="346" y="242" font-family="DM Mono, monospace" font-size="12" fill="#F0B692">break-even &middot; 661</text>
 
-        <circle cx="553.6" cy="154.4" r="6" fill="#F0B692"/>
-        <text x="566" y="178" font-family="DM Mono, monospace" font-size="12" fill="#F6E8D7">1,200 &rarr; $36,946</text>
+        <circle cx="553.6" cy="149.9" r="6" fill="#F0B692"/>
+        <text x="566" y="174" font-family="DM Mono, monospace" font-size="12" fill="#F6E8D7">1,200 &rarr; $39,406</text>
 
-        <circle cx="876" cy="48.6" r="5" fill="#F0B692"/>
-        <text x="866" y="34" text-anchor="end" font-family="DM Mono, monospace" font-size="12" fill="#F6E8D7">2,000 &rarr; $94,432</text>
+        <circle cx="876" cy="44.1" r="5" fill="#F0B692"/>
+        <text x="866" y="30" text-anchor="end" font-family="DM Mono, monospace" font-size="12" fill="#F6E8D7">2,000 &rarr; $96,892</text>
 
         <text x="70" y="336" font-family="DM Mono, monospace" font-size="11" fill="#8C847C">0</text>
         <text x="271.5" y="336" text-anchor="middle" font-family="DM Mono, monospace" font-size="11" fill="#8C847C">500</text>
@@ -493,13 +510,13 @@
     <table class="ramptable">
       <thead><tr><th>Subscribers</th><th>Orders a night</th><th>Season revenue</th><th>Cash</th><th>Profit after payback</th></tr></thead>
       <tbody>
-        <tr><td>0 &middot; walk-ups only</td><td class="num">12</td><td class="num">$27,930</td><td class="num neg">&minus;$34,583</td><td class="num neg">&minus;$49,283</td></tr>
-        <tr><td>200</td><td class="num">20</td><td class="num">$46,550</td><td class="num neg">&minus;$20,211</td><td class="num neg">&minus;$34,911</td></tr>
-        <tr><td>400</td><td class="num">28</td><td class="num">$65,170</td><td class="num neg">&minus;$5,840</td><td class="num neg">&minus;$20,540</td></tr>
-        <tr class="be"><td>687 &middot; break-even</td><td class="num">39</td><td class="num">$91,890</td><td class="num">$14,783</td><td class="num">$83</td></tr>
-        <tr><td>900</td><td class="num">48</td><td class="num">$111,720</td><td class="num">$30,089</td><td class="num">$15,389</td></tr>
-        <tr><td>1,200 &middot; base case</td><td class="num">60</td><td class="num">$139,650</td><td class="num">$51,646</td><td class="num">$36,946</td></tr>
-        <tr><td>2,000</td><td class="num">92</td><td class="num">$214,130</td><td class="num">$109,132</td><td class="num">$94,432</td></tr>
+        <tr><td>0 &middot; walk-ups only</td><td class="num">12</td><td class="num">$27,930</td><td class="num neg">&minus;$34,583</td><td class="num neg">&minus;$46,823</td></tr>
+        <tr><td>200</td><td class="num">20</td><td class="num">$46,550</td><td class="num neg">&minus;$20,211</td><td class="num neg">&minus;$32,451</td></tr>
+        <tr><td>400</td><td class="num">28</td><td class="num">$65,170</td><td class="num neg">&minus;$5,840</td><td class="num neg">&minus;$18,080</td></tr>
+        <tr class="be"><td>661 &middot; break-even</td><td class="num">38</td><td class="num">$89,469</td><td class="num">$12,915</td><td class="num">$675</td></tr>
+        <tr><td>900</td><td class="num">48</td><td class="num">$111,720</td><td class="num">$30,089</td><td class="num">$17,849</td></tr>
+        <tr><td>1,200 &middot; base case</td><td class="num">60</td><td class="num">$139,650</td><td class="num">$51,646</td><td class="num">$39,406</td></tr>
+        <tr><td>2,000</td><td class="num">92</td><td class="num">$214,130</td><td class="num">$109,132</td><td class="num">$96,892</td></tr>
       </tbody>
     </table>
     <p style="margin-top:18px;font-size:13.5px;color:var(--mute);max-width:70ch">Assumes 4% of the list buys on any given night and 12 walk-up orders arrive with no list behind them. The 4% is the single most important unvalidated number in this plan, and the first thing the first season is designed to measure.</p>
@@ -526,68 +543,92 @@
   .uof td:first-child{text-align:left}
   .uof tr.tot td{border-top:1.5px solid var(--line-2);border-bottom:none;font-family:var(--display);font-weight:700;font-size:17px;padding-top:14px}
   .uof .cut{color:var(--rose);font-family:var(--mono);font-size:13px}
-  .flag{margin-top:26px;border:1px solid var(--rose);border-radius:14px;padding:20px 22px;background:rgba(212,120,92,.08)}
-  .flag h3{font-size:16px;color:var(--rose);margin-bottom:7px}
-  .flag p{font-size:14px;color:var(--cream-dim);max-width:66ch}
+  .uof tr.sec td{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--peach);padding-top:22px;border-bottom:1px solid var(--line-2)}
+  .uof tr.sub td{color:var(--cream);font-weight:600;border-bottom:1px solid var(--line-2)}
+  .uof th:nth-child(3),.uof td:nth-child(3){background:rgba(240,182,146,.05)}
+  .uof tr.sec td:nth-child(1){background:none}
+  .note{margin-top:22px;border:1px solid var(--line-2);border-radius:14px;padding:18px 22px;background:var(--ink-2)}
+  .note p{font-size:14px;color:var(--cream-dim);max-width:70ch}
+  .scen.three{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 </style>
 <section>
   <div class="wrap">
     <span class="eyebrow">08 &middot; Capital</span>
-    <h2>$53,900 gets it on the road. $73,500 gets it right.</h2>
-    <p class="lede">The difference between the two is not polish. It is the backup machine, the pickup freezer, and the things that make the truck quiet and legible from across a street.</p>
+    <h2>$75,000 opens the window, with every cost counted.</h2>
+    <p class="lede">Three ways to launch, each costed all the way to the first night: the build, then insurance, permits, bay rent, inventory and a month of cash. The ask is the middle one. It keeps everything a customer sees and hears, and waits on anything season one&rsquo;s sales can buy.</p>
 
-    <div class="scen">
+    <div class="scen three">
       <div>
-        <div class="tag">Lean start</div>
-        <div class="big num">$53,900</div>
-        <div class="sub">Launches, but carries real exposure</div>
+        <div class="tag">Lean</div>
+        <div class="big num">$67,350</div>
+        <div class="sub">Opens, but carries real exposure</div>
         <ul class="risk">
-          <li>No backup machine. A compressor failure stops all revenue until it is repaired, mid-season.</li>
-          <li>No standing freezer, so no pre-made or pickup line at all.</li>
-          <li>Bare generator: louder at the window, and harder in noise-sensitive neighborhoods.</li>
+          <li>No spare parts and no service plan. A machine failure waits on the repair shop&rsquo;s schedule.</li>
+          <li>Bare generator: louder at the window, and harder in quiet neighborhoods.</li>
           <li>Stock wrap and basic signage. The truck reads as ordinary from a distance.</li>
-          <li>No cash on hand for the first surprise.</li>
+          <li>No pickup freezer, so no pre-made or order-ahead line.</li>
         </ul>
       </div>
       <div class="hi">
-        <div class="tag">Fully equipped &middot; the ask</div>
-        <div class="big num">$73,500</div>
-        <div class="sub">Everything in the operating model above</div>
+        <div class="tag">The ask</div>
+        <div class="big num">$75,000</div>
+        <div class="sub">Everything a customer sees and hears</div>
         <ul>
-          <li>Second machine as a live backup, so a failure costs a changeover and not a season.</li>
-          <li>Standing freezer for pre-made items and order-ahead pickup.</li>
-          <li>Enclosed generator and a vertical exhaust stack, away from the window.</li>
+          <li>A spare-parts kit and a same-week service plan in place of a $9,000 backup machine. A failure costs a few nights, not the season.</li>
+          <li>Enclosed generator and a vertical exhaust stack, away from the line.</li>
           <li>Full wrap and a daylight-bright LED menu.</li>
           <li>Fire suppression, water tanks resealed, DOT inspection passed before day one.</li>
+          <li>Every opening cost funded, including a month of operating cash.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="tag">Fully equipped</div>
+        <div class="big num">$86,950</div>
+        <div class="sub">The season-two truck</div>
+        <ul>
+          <li>Adds the backup machine, so a failure costs a changeover instead of a few nights.</li>
+          <li>Adds the standing freezer for pre-made items and order-ahead pickup.</li>
+          <li>Adds cab sound deadening.</li>
+          <li>All three can be bought from season one&rsquo;s cash once the list proves out.</li>
         </ul>
       </div>
     </div>
 
     <table class="uof">
-      <thead><tr><th>Use of funds</th><th>Fully equipped</th><th>Lean</th></tr></thead>
+      <thead><tr><th>Use of funds</th><th>Lean</th><th>The ask</th><th>Fully equipped</th></tr></thead>
       <tbody>
-        <tr><td>Truck purchase</td><td class="num">$35,000</td><td class="num">$35,000</td></tr>
-        <tr><td>Mechanical: engine, brakes, transmission, DOT</td><td class="num">$5,300</td><td class="num">$5,300</td></tr>
-        <tr><td>Sound deadening and cab insulation</td><td class="num">$900</td><td class="cut">cut</td></tr>
-        <tr><td>Soft-serve machine service</td><td class="num">$800</td><td class="num">$800</td></tr>
-        <tr><td>Second machine, held as backup</td><td class="num">$9,000</td><td class="cut">cut</td></tr>
-        <tr><td>Standing freezer for pickup orders</td><td class="num">$3,000</td><td class="cut">cut</td></tr>
-        <tr><td>Generator service and load test</td><td class="num">$700</td><td class="num">$700</td></tr>
-        <tr><td>Acoustic generator enclosure</td><td class="num">$1,500</td><td class="cut">cut</td></tr>
-        <tr><td>Vertical stack exhaust</td><td class="num">$1,000</td><td class="cut">cut</td></tr>
-        <tr><td>Interior detail, water tanks, fire suppression</td><td class="num">$4,100</td><td class="num">$4,100</td></tr>
-        <tr><td>Vinyl wrap</td><td class="num">$6,500</td><td class="num">$3,500</td></tr>
-        <tr><td>Daylight LED menu display</td><td class="num">$2,000</td><td class="num">$800</td></tr>
-        <tr><td>Kiosk, POS and thermal printer</td><td class="num">$1,500</td><td class="num">$1,500</td></tr>
-        <tr><td>PA speaker and GPS tracker</td><td class="num">$700</td><td class="num">$700</td></tr>
-        <tr><td>Truck base setup: deposit, bench, shelving</td><td class="num">$1,500</td><td class="num">$1,500</td></tr>
-        <tr class="tot"><td>Total</td><td class="num">$73,500</td><td class="num">$53,900</td></tr>
+        <tr class="sec"><td colspan="4">The truck and the build</td></tr>
+        <tr><td>Truck purchase</td><td class="num">$35,000</td><td class="num">$35,000</td><td class="num">$35,000</td></tr>
+        <tr><td>Mechanical: engine, brakes, transmission, DOT</td><td class="num">$5,300</td><td class="num">$5,300</td><td class="num">$5,300</td></tr>
+        <tr><td>Sound deadening and cab insulation</td><td class="cut">cut</td><td class="cut">season two</td><td class="num">$900</td></tr>
+        <tr><td>Soft-serve machine service</td><td class="num">$800</td><td class="num">$800</td><td class="num">$800</td></tr>
+        <tr><td>Spare parts kit and same-week service plan</td><td class="cut">cut</td><td class="num">$600</td><td class="cut">not needed</td></tr>
+        <tr><td>Second machine, held as backup</td><td class="cut">cut</td><td class="cut">season two</td><td class="num">$9,000</td></tr>
+        <tr><td>Standing freezer for pickup orders</td><td class="cut">cut</td><td class="cut">season two</td><td class="num">$3,000</td></tr>
+        <tr><td>Generator service and load test</td><td class="num">$700</td><td class="num">$700</td><td class="num">$700</td></tr>
+        <tr><td>Acoustic generator enclosure</td><td class="cut">cut</td><td class="num">$1,500</td><td class="num">$1,500</td></tr>
+        <tr><td>Vertical stack exhaust</td><td class="cut">cut</td><td class="num">$1,000</td><td class="num">$1,000</td></tr>
+        <tr><td>Interior detail, water tanks, fire suppression</td><td class="num">$4,100</td><td class="num">$4,100</td><td class="num">$4,100</td></tr>
+        <tr><td>Vinyl wrap</td><td class="num">$3,500</td><td class="num">$6,500</td><td class="num">$6,500</td></tr>
+        <tr><td>Daylight LED menu display</td><td class="num">$800</td><td class="num">$2,000</td><td class="num">$2,000</td></tr>
+        <tr><td>Slide-out kiosk, POS and thermal printer</td><td class="num">$1,500</td><td class="num">$1,500</td><td class="num">$1,500</td></tr>
+        <tr><td>PA speaker and GPS tracker</td><td class="num">$700</td><td class="num">$700</td><td class="num">$700</td></tr>
+        <tr><td>Truck base setup: deposit, bench, shelving</td><td class="num">$1,500</td><td class="num">$1,500</td><td class="num">$1,500</td></tr>
+        <tr class="sub"><td>Build-out</td><td class="num">$53,900</td><td class="num">$61,200</td><td class="num">$73,500</td></tr>
+        <tr class="sec"><td colspan="4">Before the first cup</td></tr>
+        <tr><td>First insurance payment</td><td class="num">$1,500</td><td class="num">$1,500</td><td class="num">$1,500</td></tr>
+        <tr><td>Permits, licenses and plan review</td><td class="num">$1,500</td><td class="num">$1,500</td><td class="num">$1,500</td></tr>
+        <tr><td>Truck base rent during the build, three months</td><td class="num">$2,700</td><td class="num">$2,700</td><td class="num">$2,700</td></tr>
+        <tr><td>Commissary and app platform before opening</td><td class="num">$750</td><td class="num">$750</td><td class="num">$750</td></tr>
+        <tr><td>Opening inventory: mix, cups, toppings</td><td class="num">$3,000</td><td class="num">$3,000</td><td class="num">$3,000</td></tr>
+        <tr><td>Operating cash for the first month</td><td class="num">$4,000</td><td class="num">$4,000</td><td class="num">$4,000</td></tr>
+        <tr class="sub"><td>Opening costs</td><td class="num">$13,450</td><td class="num">$13,450</td><td class="num">$13,450</td></tr>
+        <tr class="tot"><td>Total to open</td><td class="num">$67,350</td><td class="num">$74,650</td><td class="num">$86,950</td></tr>
       </tbody>
     </table>
 
-    <div class="flag">
-      <h3>What the $73,500 does not cover</h3>
-      <p>It is build-out only. Insurance, permits, the commissary agreement, the app platform and a place to keep the truck run $30,600 a year, and several of those are payable before the first cup is sold. The truck needs a heated bay through the winter build-out, so that rent starts months before opening. Add opening inventory and a float for the first month and the real day-one requirement is nearer $82,000&ndash;$84,000. Either the ask carries that, or the founders do. An investor will ask, so it is better stated here.</p>
+    <div class="note">
+      <p>The ask rounds $74,650 up to $75,000. After opening, insurance, permits, the commissary, the shared bay and the app run $30,600 a year. They are paid from sales, and they are already inside every profit figure in the ramp above.</p>
     </div>
   </div>
 </section>
@@ -616,8 +657,8 @@
 <section>
   <div class="wrap">
     <span class="eyebrow">09 &middot; The ask</span>
-    <h2>$70,000, and three ways to structure it.</h2>
-    <p class="lede">A third of the company for $70,000 values Nice Creams at $212,000 and costs the founders a third of everything that follows, forever. For a business this capital-light, the cheaper and faster structures pay the investor back and end. All three are priced off the same base case.</p>
+    <h2>$75,000, and three ways to structure it.</h2>
+    <p class="lede">A third of the company for $75,000 values Nice Creams at $225,000 and costs the founders a third of everything that follows, forever. For a business this capital-light, the cheaper and faster structures pay the investor back and end. All three are priced off the same base case.</p>
 
     <div class="deals">
       <div class="deal pick">
@@ -625,11 +666,11 @@
         <h3>Revenue share, capped</h3>
         <div class="one">The investor buys a slice of sales until a fixed multiple is returned, then it ends.</div>
         <dl>
-          <dt>Amount</dt><dd>$70,000</dd>
+          <dt>Amount</dt><dd>$75,000</dd>
           <dt>Rate</dt><dd>20% of gross sales</dd>
           <dt>Starts</dt><dd>Month 13, after season one</dd>
-          <dt>Cap</dt><dd>1.5&times; = $105,000</dd>
-          <dt>Retired</dt><dd>During season 5</dd>
+          <dt>Cap</dt><dd>1.5&times; = $112,500</dd>
+          <dt>Retired</dt><dd>During season 6</dd>
           <dt>Equity</dt><dd>None. Founders keep 100%</dd>
         </dl>
         <div class="verdict"><b>Best fit.</b> Payments scale with a bad season instead of crushing it, the holiday covers the ramp, and the obligation has a known end. The investor's return is capped, which is the trade.</div>
@@ -640,14 +681,14 @@
         <h3>Convertible note</h3>
         <div class="one">A loan that becomes equity if a larger priced round ever happens.</div>
         <dl>
-          <dt>Amount</dt><dd>$70,000</dd>
+          <dt>Amount</dt><dd>$75,000</dd>
           <dt>Interest</dt><dd>6% simple</dd>
           <dt>Term</dt><dd>4 years</dd>
           <dt>Converts</dt><dd>20% discount, $400,000 cap</dd>
-          <dt>If no round</dt><dd>$86,800 due at maturity</dd>
+          <dt>If no round</dt><dd>$93,000 due at maturity</dd>
           <dt>Equity</dt><dd>Only on conversion</dd>
         </dl>
-        <div class="verdict">Defers the valuation argument, which is its appeal. But a one-truck food business usually never raises a priced round, so in practice this becomes an <b>$86,800 balloon payment</b> in year four.</div>
+        <div class="verdict">Defers the valuation argument, which is its appeal. But a one-truck food business usually never raises a priced round, so in practice this becomes a <b>$93,000 balloon payment</b> in year four.</div>
       </div>
 
       <div class="deal">
@@ -655,24 +696,24 @@
         <h3>Straight loan</h3>
         <div class="one">Ordinary amortizing debt, with the truck as collateral.</div>
         <dl>
-          <dt>Amount</dt><dd>$70,000</dd>
+          <dt>Amount</dt><dd>$75,000</dd>
           <dt>Rate</dt><dd>8% over 5 years</dd>
-          <dt>Payment</dt><dd>$1,419 a month</dd>
-          <dt>Year one</dt><dd>$17,028 due</dd>
-          <dt>Total repaid</dt><dd>$85,164</dd>
+          <dt>Payment</dt><dd>$1,521 a month</dd>
+          <dt>Year one</dt><dd>$18,249 due</dd>
+          <dt>Total repaid</dt><dd>$91,244</dd>
           <dt>Equity</dt><dd>None</dd>
         </dl>
-        <div class="verdict">Cheapest of the three if everything works. The problem is timing: season one runs about $5,840 short on cash before a single payment, then owes $17,028 on top, a <b>$22,900 hole</b> unless year one is interest-only.</div>
+        <div class="verdict">Cheapest of the three if everything works. The problem is timing: season one runs about $5,840 short on cash before a single payment, then owes $18,249 on top, a <b>$24,100 hole</b> unless year one is interest-only.</div>
       </div>
     </div>
 
     <div class="vs">
       <h3>Why not simply sell a third?</h3>
-      <p>At the base case the business clears $36,946 a year. A third of that is $12,315 annually, which passes $105,000 in under nine years and then keeps going for as long as Nice Creams exists, plus a third of any fleet, franchise or sale. The capped structures cost more in the first five years and far less after that.</p>
+      <p>At the base case the business clears $39,406 a year. A third of that is $13,135 annually, which passes $112,500 in under nine years and then keeps going for as long as Nice Creams exists, plus a third of any fleet, franchise or sale. The capped structures cost more in the first eight years and far less after that.</p>
       <div class="vsnum">
-        <div><div class="k">Revenue share, total</div><div class="v num">$105,000</div></div>
-        <div><div class="k">33% equity, 10 years</div><div class="v num">$123,150</div></div>
-        <div><div class="k">33% equity, 20 years</div><div class="v num">$246,300</div></div>
+        <div><div class="k">Revenue share, total</div><div class="v num">$112,500</div></div>
+        <div><div class="k">33% equity, 10 years</div><div class="v num">$131,350</div></div>
+        <div><div class="k">33% equity, 20 years</div><div class="v num">$262,700</div></div>
         <div><div class="k">Plus a third of any sale</div><div class="v">forever</div></div>
       </div>
       <p style="margin-top:16px;font-size:13px;color:var(--mute)">A hybrid is worth discussing: a lower cap, say 1.25&times;, paired with 5% equity, so the investor keeps real upside if this becomes a fleet. None of this is legal or financial advice, and whichever structure is chosen should be papered by a lawyer before any money moves.</p>
@@ -694,9 +735,10 @@
     <span class="eyebrow">10 &middot; Risks</span>
     <h2>What could go wrong, stated plainly.</h2>
     <div class="risks">
-      <div><h3><span class="sev high">High</span></h3><p><b>The 4% turnout is a guess.</b> Every revenue number here rests on 4% of the list buying on a given night. Nothing validates it yet. If it is 2%, break-even roughly doubles to about 1,400 subscribers.</p></div>
+      <div><h3><span class="sev high">High</span></h3><p><b>The 4% turnout is a guess.</b> Every revenue number here rests on 4% of the list buying on a given night. Nothing validates it yet. If it is 2%, break-even roughly doubles to about 1,300 subscribers.</p></div>
       <div><h3><span class="sev high">High</span></h3><p><b>Zero subscribers on day one.</b> Season one is a list-building exercise that happens to sell yogurt. The plan does not assume a mature list in year one, and neither should an investor.</p></div>
       <div><h3><span class="sev med">Medium</span></h3><p><b>A 30-to-40-year-old chassis.</b> $5,300 is budgeted for mechanical work on inspection findings. More can surface once it is on a lift, and a truck off the road sells nothing.</p></div>
+      <div><h3><span class="sev med">Medium</span></h3><p><b>One machine in season one.</b> With no backup, a failure closes the window. Spare parts on board and a same-week service plan keep it to a few nights, and the backup machine is the first season-two purchase.</p></div>
       <div><h3><span class="sev med">Medium</span></h3><p><b>Michigan weather sets the ceiling.</b> 140 nights assumes 28 workable weeks. A cold, wet spring takes nights off the top with every fixed cost still running.</p></div>
       <div><h3><span class="sev med">Medium</span></h3><p><b>Health department timing.</b> Mobile food unit plan review and a commissary agreement gate the launch. A delay past the start of the season compresses the only window that earns.</p></div>
       <div><h3><span class="sev med">Medium</span></h3><p><b>Mix supply and freight.</b> The Greek base comes from overseas, and freight already adds $0.10 an ounce at the high end. A supply interruption has no quick domestic substitute at the same quality.</p></div>
@@ -768,7 +810,7 @@
     <h2>One truck is the experiment, not the plan.</h2>
     <p class="lede">Each step is funded by the one before it and decided by data the previous step produced. Nothing below is in the numbers an investor is being asked to underwrite.</p>
     <div class="road">
-      <div><div class="ph">Now</div><h3>One truck, East Grand Rapids</h3><p>Prove the turnout rate, learn which blocks and hours convert, build the list past 687.</p><div class="when">Season one</div></div>
+      <div><div class="ph">Now</div><h3>One truck, East Grand Rapids</h3><p>Prove the turnout rate, learn which blocks and hours convert, build the list past 661.</p><div class="when">Season one</div></div>
       <div><div class="ph">Next</div><h3>Mornings and events</h3><p>School-year pre-order pickup and private bookings fill the shoulder hours the evening route leaves empty.</p><div class="when">Season two</div></div>
       <div><div class="ph">Then</div><h3>A second truck</h3><p>Only once one territory's data shows demand the first truck is turning away. The list tells us where.</p><div class="when">Season three</div></div>
       <div><div class="ph">Later</div><h3>A standing shop</h3><p>Open where subscribers already cluster, with a year of purchase data saying it will work before the lease is signed.</p><div class="when">Beyond</div></div>
