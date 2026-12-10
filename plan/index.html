@@ -930,6 +930,26 @@
   </div>
 </footer>
 
+<style>
+  /* Layout guard: every grid lays out in full rows at every width, so no empty cells show. */
+  .gap-grid,.econ,.vsnum,.spec,.flavors,.fly,.road,.lw,.gal{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .scen.three,.deals,.why{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .team,.origin{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stack .rows{grid-template-columns:repeat(5,minmax(0,1fr))}
+  @media (max-width:1000px){
+    .gap-grid,.econ,.vsnum,.spec,.flavors,.fly,.road,.gal{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .scen.three,.deals,.why{grid-template-columns:1fr}
+    .stack .rows{grid-template-columns:1fr}
+    .stack .rows > div{display:flex;justify-content:space-between;align-items:center;padding:12px 18px}
+    .stack .rows .amt{margin-top:0;font-size:18px}
+  }
+  @media (max-width:760px){.team,.origin{grid-template-columns:1fr}}
+  @media (max-width:520px){.uof th,.uof td{padding:8px 5px;font-size:12px}.uof th{font-size:8.5px;letter-spacing:.04em}.uof tr.tot td{font-size:14px}}
+  @media (max-width:560px){
+    .gap-grid,.econ,.vsnum,.spec,.flavors,.fly,.road{grid-template-columns:1fr}
+    .lw{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+</style>
 <script>
 (function(){
   var nav=document.querySelector('.topnav'),cover=document.querySelector('.cover'),links=[].slice.call(nav.querySelectorAll('a.t')),map={};
