@@ -173,7 +173,8 @@
   .wrow.here{background:linear-gradient(90deg,rgba(240,182,146,.13),transparent 72%);border-top:1px solid var(--peach);border-bottom:none}
   .wrow.here .city{color:var(--peach)}
   .wrow.here .shops{color:var(--cream)}
-  .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(214px,1fr));gap:14px;margin-top:26px}
+  .why{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+  @media (max-width:760px){.why{grid-template-columns:1fr}}
   .why > div{border-left:2px solid var(--aegean);padding:2px 0 2px 15px}
   .why h3{font-size:15.5px;margin-bottom:5px}
   .why p{font-size:13.5px;color:var(--cream-dim);line-height:1.5}
@@ -253,11 +254,6 @@
       <div class="lw local"><div><span class="nm">Pump House</span><span class="ct">Self-serve</span></div><div><span class="nm">Sweet Yo&rsquo;s</span><span class="ct">Self-serve</span></div><div><span class="nm">TopThis</span><span class="ct">Self-serve</span></div><div><span class="nm">Peachwave</span><span class="ct">Self-serve</span></div></div>
     </div>
 
-    <div class="why">
-      <div><h3>Protein, not penance</h3><p>Straining doubles the protein and cuts the sugar. It lands squarely in the middle of how people are eating right now, without being a health food.</p></div>
-      <div><h3>It tastes like something</h3><p>A tart cultured base carries blood orange, olive oil, dark chocolate and pistachio. Vanilla ice cream cannot do that, which is why the menus got interesting.</p></div>
-      <div><h3>People photograph it</h3><p>Premium toppings on a dense swirl is a product that markets itself, for free, from the hand of whoever just bought one.</p></div>
-    </div>
 
     <p class="srcline">Sources: Circana servings data via <a href="https://fortune.com/2026/06/17/why-does-gen-z-love-frozen-yogurt-froyo-comeback/">Fortune</a> and Bloomberg &middot; <a href="https://www.yahoo.com/lifestyle/articles/frozen-greek-yogurt-having-moment-202923108.html">Los Angeles Times</a> &middot; <a href="https://blockclubchicago.org/2026/08/03/how-greek-frozen-yogurt-became-chicagos-hottest-sweet-treat/">Block Club Chicago</a> &middot; <a href="https://www.miaminewtimes.com/food-drink/its-back-miami-is-in-its-frozen-yogurt-era-again-40585885/">Miami New Times</a> &middot; <a href="https://www.foxnews.com/food-drink/viral-frozen-yogurt-shop-becomes-gen-z-neighborhood-bar-young-adults-ditch-booze">Fox News</a> &middot; TikTok hashtag counts, which move daily &middot; West Michigan shop list from Yelp and Experience Grand Rapids, Oct 2026.</p>
   </div>
@@ -268,6 +264,12 @@
     <span class="eyebrow">03 &middot; The product</span>
     <h2>Greek yogurt is the base, not the gimmick.</h2>
     <p class="lede">Real cultured Greek frozen yogurt runs tart, dense and high in protein, and it holds a swirl that photographs. It carries savory and herbal pairings that ice cream cannot, which is what makes a flavor journey possible instead of a flavor list.</p>
+
+    <div class="why">
+      <div><h3>Protein, not penance</h3><p>Straining doubles the protein and cuts the sugar. It lands squarely in the middle of how people are eating right now, without being a health food.</p></div>
+      <div><h3>It tastes like something</h3><p>A tart cultured base carries blood orange, olive oil, dark chocolate and pistachio. Vanilla ice cream cannot do that, which is why the menus got interesting.</p></div>
+      <div><h3>People photograph it</h3><p>Premium toppings on a dense swirl is a product that markets itself, for free, from the hand of whoever just bought one.</p></div>
+    </div>
 
     <style>
       .gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(236px,1fr));gap:14px;margin-top:34px}
