@@ -454,7 +454,7 @@ const ITEMS=[
   {id:"commissary",g:"running",annual:true,title:"Commissary kitchen",note:"$200–500 a month, annualized.",low:2400,high:6000,ess:true},
   {id:"app_sms",g:"running",annual:true,title:"App & SMS platform",note:"The list that drives routing, $100–250 a month.",low:1200,high:3000,ess:true},
   {id:"pumpout",g:"running",annual:true,title:"Waste water pump-out",note:"Per year at $40–80 a visit.",low:400,high:800},
-  {id:"machine_maint",g:"running",annual:true,title:"Machine maintenance & storage",note:"Contracts, cleaning supplies, seasonal storage.",low:1200,high:2500,ess:true}
+  {id:"machine_maint",g:"running",annual:true,title:"Machine maintenance",note:"Service contracts, gaskets, cleaning supplies.",low:1200,high:2500,ess:true}
 ];
 ITEMS.forEach(i=>i.on=!!i.ess);
 
@@ -476,13 +476,19 @@ const CONES=[
   {id:"house",title:"House-made signature",note:"Batter plus a signature finish. Labor is extra.",c:[0.25,0.50]}
 ];
 const LIQUIDS=[{id:"milk",title:"Whole milk"},{id:"water",title:"Water"}];
+const BASES=[
+  {id:"lot",title:"Outdoor lot + winter storage unit",note:"Storage only: a lot in season, an indoor RV unit November to April. No heat, no power, no working on it on site.",yr:[1100,3600],setup:[0,0]},
+  {id:"shared",title:"Shared heated bay",note:"Half of a 1,000–1,500 sq ft contractor unit, split with another truck or trade. Heat, power, a 14 ft door, room to work.",yr:[7800,10800],setup:[500,1500]},
+  {id:"own",title:"Our own heated bay",note:"1,000 sq ft (25×40), 12×14 door, heat, restroom, year-round lease. Setup covers the deposit, bench, shelving and a 50-amp outlet.",yr:[16800,20400],setup:[2500,5000]}
+];
 const CHOICES={
   mix:   {g:'food',lab:'Froyo base (powder)',opts:MIXES},
   liquid:{g:'food',lab:'Mixed with',opts:LIQUIDS},
   kit:   {g:'food',lab:'Cups, spoons & napkins',opts:KITS},
-  cone:  {g:'food',lab:'Waffle cone',opts:CONES}
+  cone:  {g:'food',lab:'Waffle cone',opts:CONES},
+  base:  {g:'running',lab:'Truck base: storage + workshop',opts:BASES}
 };
-const DEFCH={mix:'yogasoft',liquid:'milk',kit:'eco',cone:'generic'};
+const DEFCH={mix:'yogasoft',liquid:'milk',kit:'eco',cone:'generic',base:'shared'};
 const DEFSCHED=[1,2,2,3,4];
 const GROUP_OF={sched:'fleet'};
 Object.keys(F).forEach(k=>GROUP_OF[k]=F[k].g);
@@ -589,7 +595,9 @@ function sums(){
     const val=i?it.high:it.low;b.n++;b.sum+=val;
     if(it.annual)overhead+=val;else build+=val;
   });
-  return {build,overhead,by};
+  const base=BASES.find(b=>b.id===CH('base'));
+  overhead+=base.yr[i];build+=base.setup[i];
+  return {build,overhead,by,base:base.yr[i],baseSetup:base.setup[i]};
 }
 function model(o){
   o=o||{};
@@ -836,6 +844,7 @@ function paintTiles(m){
         if(k==='mix')t.read.innerHTML=usd2(m.food.perOz)+'<small>per oz'+(m.food.mix.freight?', incl. freight':'')+'</small>';
         if(k==='kit')t.read.innerHTML=usd2(o.cup[i]+o.spoon[i]+o.nap[i])+'<small>per cup serving</small>';
         if(k==='cone')t.read.innerHTML=usd2(o.c[i])+'<small>per cone, no upcharge</small>';
+        if(k==='base')t.read.innerHTML=usd(o.yr[i])+'<small>/ year'+(o.setup[i]?' + '+usd(o.setup[i])+' to set up':'')+'</small>';
       }
       t.sel.disabled=locked;
       if(paused)pn='group paused, using base';
@@ -922,7 +931,7 @@ function paintTable(m){
     R('Product, serviceware, card + organizer fees',-m.nightVar,-m.mornVar,-m.evVar,-m.variable,'dim'),
     R('Helper wages, payroll taxes + comp',-m.nightLabor,-m.mornLabor,-m.evLabor,-m.labor,'dim'),
     R('Fuel + upkeep',-m.nightFuel,-m.mornFuel,-m.evFuel,-m.fuel,'dim'),
-    R('Insurance, permits, commissary, app, maintenance',null,null,null,-m.overhead,'dim'),
+    R('Insurance, permits, commissary, truck base, app, maintenance',null,null,null,-m.overhead,'dim'),
     R('Repair reserve, set aside',null,null,null,-m.reserve,'dim'),
     R('Cash before truck payback',m.nightProfit,m.mornProfit,m.evProfit,m.cash,'rule'),
     R('Truck + build-out payback',null,null,null,-m.recovery,'dim'),
