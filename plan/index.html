@@ -38,7 +38,45 @@
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body id="top">
+<style>
+  html{scroll-behavior:smooth}
+  section[id]{scroll-margin-top:64px}
+  .topnav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(11,11,12,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transform:translateY(-102%);transition:transform .28s ease}
+  .topnav.show{transform:none}
+  .topnav .in{max-width:1180px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:18px;height:54px}
+  .topnav .home{flex:none;display:block}
+  .topnav .home img{height:30px;width:auto}
+  .topnav ol{list-style:none;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;margin:0;padding:0}
+  .topnav ol::-webkit-scrollbar{display:none}
+  .topnav a.t{display:flex;align-items:baseline;gap:6px;white-space:nowrap;padding:16px 10px 14px;font-size:13px;color:var(--mute);text-decoration:none;border-bottom:2px solid transparent;transition:color .15s,border-color .15s}
+  .topnav a.t span{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--mute);opacity:.6}
+  .topnav a.t.on span{opacity:1}
+  .topnav a.t:hover{color:var(--cream)}
+  .topnav a.t.on{color:var(--cream);border-bottom-color:var(--peach)}
+  .topnav a.t.on span{color:var(--peach)}
+  @media (max-width:620px){.topnav .home img{height:24px}.topnav .in{gap:10px;padding:0 12px}}
+  @media print{.topnav{display:none}}
+</style>
+<nav class="topnav" aria-label="Sections">
+  <div class="in">
+    <a class="home" href="#top" aria-label="Back to top"><img src="logo.png" alt=""></a>
+    <ol>
+      <li><a class="t" href="#s01"><span>01</span>Gap</a></li>
+      <li><a class="t" href="#s02"><span>02</span>Market</a></li>
+      <li><a class="t" href="#s03"><span>03</span>Product</a></li>
+      <li><a class="t" href="#s04"><span>04</span>Truck</a></li>
+      <li><a class="t" href="#s05"><span>05</span>Flywheel</a></li>
+      <li><a class="t" href="#s06"><span>06</span>Economics</a></li>
+      <li><a class="t" href="#s07"><span>07</span>Ramp</a></li>
+      <li><a class="t" href="#s08"><span>08</span>Capital</a></li>
+      <li><a class="t" href="#s09"><span>09</span>The ask</a></li>
+      <li><a class="t" href="#s10"><span>10</span>Risks</a></li>
+      <li><a class="t" href="#s11"><span>11</span>Team</a></li>
+      <li><a class="t" href="#s12"><span>12</span>What&rsquo;s next</a></li>
+    </ol>
+  </div>
+</nav>
 
 <style>
   .cover{border-top:none;padding:0;position:relative;overflow:hidden;background:
@@ -106,7 +144,7 @@
   .oldtruck img{width:100%;height:auto;aspect-ratio:2000/642;object-fit:cover;display:block}
   .oldtruck figcaption{padding:12px 16px 14px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 </style>
-<section>
+<section id="s01">
   <div class="wrap">
     <span class="eyebrow">01 &middot; The gap</span>
     <h2>The ice cream truck never got better.</h2>
@@ -197,7 +235,7 @@
   .lw.local .nm{color:var(--cream-dim)}
   @media (max-width:620px){.lw{grid-template-columns:repeat(2,1fr)}}
 </style>
-<section>
+<section id="s02">
   <div class="wrap">
     <span class="eyebrow">02 &middot; The market</span>
     <h2>And while nobody was looking, frozen yogurt came back.</h2>
@@ -259,7 +297,7 @@
   </div>
 </section>
 
-<section>
+<section id="s03">
   <div class="wrap">
     <span class="eyebrow">03 &middot; The product</span>
     <h2>Greek yogurt is the base, not the gimmick.</h2>
@@ -327,7 +365,7 @@
   .spec h3{font-size:15px;margin:5px 0 4px}
   .spec p{font-size:13px;color:var(--mute);line-height:1.5}
 </style>
-<section>
+<section id="s04">
   <div class="wrap">
     <span class="eyebrow">04 &middot; The truck</span>
     <h2>A 1986&ndash;1995 step van, rebuilt to look deliberate.</h2>
@@ -421,7 +459,7 @@
   .fly p{font-size:13.5px;color:var(--cream-dim);line-height:1.55}
   .loop{margin-top:16px;font-family:var(--mono);font-size:12px;color:var(--peach);text-align:center;padding:14px;border:1px dashed var(--line-2);border-radius:12px}
 </style>
-<section>
+<section id="s05">
   <div class="wrap">
     <span class="eyebrow">05 &middot; The flywheel</span>
     <h2>The app is the business. The truck is how it gets paid.</h2>
@@ -452,7 +490,7 @@
   .econ .v{font-family:var(--display);font-weight:700;font-size:26px;margin-top:5px;letter-spacing:-.02em}
   .econ .f{font-size:12.5px;color:var(--mute);margin-top:3px}
 </style>
-<section>
+<section id="s06">
   <div class="wrap">
     <span class="eyebrow">06 &middot; Unit economics</span>
     <h2>Seventy-seven cents of every dollar stays in the truck.</h2>
@@ -502,7 +540,7 @@
   .neg{color:var(--rose)}
   @media (max-width:620px){.ramptable th,.ramptable td{padding:8px 5px;font-size:12px}.ramptable th{font-size:9px;letter-spacing:.04em}}
 </style>
-<section>
+<section id="s07">
   <div class="wrap">
     <span class="eyebrow">07 &middot; The ramp</span>
     <h2>661 subscribers is the whole question.</h2>
@@ -587,7 +625,7 @@
   .note p{font-size:14px;color:var(--cream-dim);max-width:70ch}
   .scen.three{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 </style>
-<section>
+<section id="s08">
   <div class="wrap">
     <span class="eyebrow">08 &middot; Capital</span>
     <h2>$75,000 opens the window, with every cost counted.</h2>
@@ -690,7 +728,7 @@
   .vsnum .k{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
   .vsnum .v{font-family:var(--display);font-weight:700;font-size:22px;margin-top:4px}
 </style>
-<section>
+<section id="s09">
   <div class="wrap">
     <span class="eyebrow">09 &middot; The ask</span>
     <h2>$75,000, and three ways to structure it.</h2>
@@ -769,7 +807,7 @@
   .risks .med{background:rgba(240,182,146,.14);color:var(--peach)}
   .risks p{font-size:13.5px;color:var(--cream-dim);line-height:1.55}
 </style>
-<section>
+<section id="s10">
   <div class="wrap">
     <span class="eyebrow">10 &middot; Risks</span>
     <h2>What could go wrong, stated plainly.</h2>
@@ -799,7 +837,7 @@
   .bio .link{margin-top:17px;font-size:13px;font-family:var(--mono)}
   .todo{margin-top:14px;padding:13px 15px;border:1px dashed var(--line-2);border-radius:10px;font-size:12.5px;color:var(--mute);line-height:1.5}
 </style>
-<section>
+<section id="s11">
   <div class="wrap">
     <span class="eyebrow">11 &middot; Team</span>
     <h2>Neither of us has ever run an ice cream truck.</h2>
@@ -851,7 +889,7 @@
   footer{padding:40px 0 64px;font-size:12px;color:var(--mute);line-height:1.7;text-align:center}
   footer b{color:var(--cream-dim);font-weight:500}
 </style>
-<section>
+<section id="s12">
   <div class="wrap">
     <span class="eyebrow">12 &middot; Why a truck, and what comes after</span>
     <h2>We started out looking at storefronts.</h2>
@@ -892,5 +930,23 @@
   </div>
 </footer>
 
+<script>
+(function(){
+  var nav=document.querySelector('.topnav'),cover=document.querySelector('.cover'),links=[].slice.call(nav.querySelectorAll('a.t')),map={};
+  links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(e){nav.classList.toggle('show',!e[0].isIntersecting);},{rootMargin:'-120px 0px 0px 0px'}).observe(cover);
+    var cur=null;
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){
+        if(cur)cur.classList.remove('on');cur=map[e.target.id];if(!cur)return;cur.classList.add('on');
+        var ol=cur.closest('ol'),l=cur.parentNode.offsetLeft,w=cur.parentNode.offsetWidth;
+        if(l<ol.scrollLeft||l+w>ol.scrollLeft+ol.clientWidth)ol.scrollTo({left:l-ol.clientWidth/2+w/2,behavior:'smooth'});
+      }});
+    },{rootMargin:'-45% 0px -50% 0px'});
+    document.querySelectorAll('section[id]').forEach(function(s){io.observe(s);});
+  }else{nav.classList.add('show');}
+})();
+</script>
 </body>
 </html>
