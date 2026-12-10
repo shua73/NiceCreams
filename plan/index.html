@@ -272,7 +272,8 @@
     </div>
 
     <style>
-      .gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(236px,1fr));gap:14px;margin-top:34px}
+      .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+      @media (max-width:900px){.gal{grid-template-columns:repeat(2,1fr)}}
       .gal figure,.band{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--ink-2)}
       .gal img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
       .gal figcaption,.band figcaption{padding:14px 16px 16px}
@@ -296,11 +297,11 @@
         <img src="img/mango.jpg" alt="A hand holding a black Nice Creams cup filled with mango, strawberry and a coconut-dusted swirl with berry ribbon">
         <figcaption><span class="t">Mango, strawberry, coconut</span><span class="d">Fresh fruit under the swirl rather than scattered on top, so every spoonful gets some.</span></figcaption>
       </figure>
+      <figure>
+        <img src="img/blueberry.jpg" alt="A black Nice Creams cup of Greek frozen yogurt with blueberries, a mango pour, white chocolate shards and a shortbread biscuit">
+        <figcaption><span class="t">Blueberry, mango, white chocolate</span><span class="d">A slow pour of mango over the swirl, cold blueberries, white chocolate shards and a butter shortbread to scoop with.</span></figcaption>
+      </figure>
     </div>
-    <figure class="band">
-      <img src="img/two.jpg" alt="Two black Nice Creams cups held side by side, one with granola, strawberry and caramel, the other with matcha, chocolate pearls and dark drizzle">
-      <figcaption><span class="t">Two people, two builds</span><span class="d">The topping rail is what turns one order into two, and what makes the cup worth photographing. Every build above starts from the same two taps plus the twist.</span></figcaption>
-    </figure>
 
     <figure class="band flight">
       <img src="img/flight.jpg" alt="A flight of four Nice Creams cups in a black carrier: toasted coconut with chocolate and almond, strawberry and raspberry with white chocolate, a&ccedil;a&iacute; with blueberries and blackberries, and pistachio with baklava and pomegranate">
