@@ -521,6 +521,25 @@
       <div><div class="k">Cost per serving</div><div class="v num">$1.99</div><div class="f">23% of the price</div></div>
     </div>
     <p style="margin-top:20px;font-size:13.5px;color:var(--mute);max-width:66ch">An average order is 1.9 servings, which is what a household buying two cups looks like. Thirty percent of servings go into a waffle cone at no upcharge, which costs more than the cup it replaces and is priced in above.</p>
+
+    <h3 class="pnlh">Where the money goes, a night and a season</h3>
+    <table class="pnl">
+      <thead><tr><th>Base case &middot; 1,200 subscribers</th><th>A night</th><th>A season</th></tr></thead>
+      <tbody>
+        <tr><td>Revenue</td><td class="num">$998</td><td class="num">$139,650</td></tr>
+        <tr><td>Product: mix, cup, toppings, card fees</td><td class="num neg">&minus;$228</td><td class="num neg">&minus;$31,864</td></tr>
+        <tr class="hl"><td>Staffing: one paid crew member</td><td class="num neg">&minus;$126</td><td class="num neg">&minus;$17,640</td></tr>
+        <tr><td>Fuel and generator</td><td class="num neg">&minus;$35</td><td class="num neg">&minus;$4,900</td></tr>
+        <tr class="sub"><td>Left after each night</td><td class="num">$609</td><td class="num">$85,246</td></tr>
+        <tr><td>Running costs: insurance, permits, commissary, truck base, app</td><td class="dash">&mdash;</td><td class="num neg">&minus;$30,600</td></tr>
+        <tr><td>Repair reserve</td><td class="dash">&mdash;</td><td class="num neg">&minus;$3,000</td></tr>
+        <tr class="sub"><td>Cash</td><td class="dash">&mdash;</td><td class="num">$51,646</td></tr>
+        <tr><td>Truck payback, the build spread over five years</td><td class="dash">&mdash;</td><td class="num neg">&minus;$12,240</td></tr>
+        <tr class="tot"><td>Profit</td><td class="dash">&mdash;</td><td class="num">$39,406</td></tr>
+      </tbody>
+    </table>
+    <p class="pnlnote">Staffing is one paid crew member at $15 an hour plus 12% payroll taxes, for 5.5 hours of service and 2 of prep and close: 7.5 hours a night, 140 nights. One of us works every shift alongside them, and neither of us draws a wage. Profit stays in the business, for repairs and the next step.</p>
+
   </div>
 </section>
 
@@ -968,6 +987,21 @@
 </script>
 <style>
   /* Spacious edition: same content, more air. */
+  .pnlh{margin-top:64px;font-size:22px}
+  .pnl{width:100%;border-collapse:collapse;margin-top:18px;font-size:14.5px}
+  .pnl th{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:400;text-align:right;padding:10px 14px;border-bottom:1px solid var(--line-2)}
+  .pnl th:first-child,.pnl td:first-child{text-align:left}
+  .pnl td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:right;color:var(--cream-dim)}
+  .pnl td.num{font-variant-numeric:tabular-nums;color:var(--cream)}
+  .pnl td.neg{color:var(--rose)}
+  .pnl td.dash{color:var(--line-2)}
+  .pnl tr.hl td{background:rgba(240,182,146,.06)}
+  .pnl tr.hl td:first-child{color:var(--cream)}
+  .pnl tr.sub td{color:var(--cream);font-weight:600;border-bottom:1px solid var(--line-2)}
+  .pnl tr.tot td{font-family:var(--display);font-weight:700;font-size:17px;color:var(--peach);border-bottom:none}
+  .pnl tr.sub td.dash,.pnl tr.tot td.dash{color:var(--line-2);font-family:var(--body);font-weight:400}
+  .pnlnote{margin-top:18px;font-size:14px;color:var(--cream-dim);max-width:70ch}
+  @media (max-width:520px){.pnl th,.pnl td{padding:9px 6px;font-size:12.5px}.pnl th{font-size:9px;letter-spacing:.04em}}
   body{line-height:1.68}
   section{padding:132px 0}
   .cover .wrap{padding-top:72px;padding-bottom:104px}
