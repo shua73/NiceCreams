@@ -162,6 +162,21 @@
     <div class="answer">
       <p>Nice Creams is the same convenience with none of that: real Greek frozen yogurt swirled to order, a truck people are proud to be photographed at, card and phone payment at a kiosk, and an app that tells you we are four minutes away.</p>
     </div>
+    <div class="fixes">
+      <figure>
+        <img src="img/fix-truck.jpg" alt="The black Nice Creams truck driving down a residential street, with a QR code and the line Download the app, know when we're coming" style="object-position:center 55%">
+        <figcaption><span class="k">Answers 01 and 04</span><span class="t">Know when we&rsquo;re coming</span><span class="d">A truck people are proud to be seen at, and an app that says we are four minutes away.</span></figcaption>
+      </figure>
+      <figure>
+        <img src="img/fix-kiosk.jpg" alt="A customer tapping an order on the Nice Creams kiosk mounted beside the service window">
+        <figcaption><span class="k">Answers 02</span><span class="t">Tap, pay, done</span><span class="d">Card and phone payment at the slide-out kiosk, so the window is only for handing over cups.</span></figcaption>
+      </figure>
+      <figure>
+        <img src="img/fix-inside.jpg" alt="Inside the truck: a soft-serve machine at the service window, topping rail, ticket printer and a line of neighbors outside" style="object-position:30% center">
+        <figcaption><span class="k">Answers 03</span><span class="t">Swirled to order</span><span class="d">Pulled fresh at the window and finished from the topping rail. Nothing pre-formed, nothing out of a freezer.</span></figcaption>
+      </figure>
+    </div>
+    <p class="fixnote">Concept renderings</p>
   </div>
 </section>
 
@@ -987,6 +1002,16 @@
 </script>
 <style>
   /* Spacious edition: same content, more air. */
+  .fixes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px}
+  .fixes figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--ink-2);display:flex;flex-direction:column}
+  .fixes img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+  .fixes figcaption{padding:20px 22px 24px;display:flex;flex-direction:column;gap:6px}
+  .fixes .k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--aegean)}
+  .fixes .t{font-family:var(--display);font-weight:600;font-size:19px;color:var(--peach)}
+  .fixes .d{font-size:14.5px;color:var(--cream-dim);line-height:1.6}
+  .fixnote{margin-top:12px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+  @media (max-width:1000px){.fixes{grid-template-columns:1fr}.fixes figure{flex-direction:row}.fixes img{width:46%;aspect-ratio:auto;min-height:200px}}
+  @media (max-width:560px){.fixes figure{flex-direction:column}.fixes img{width:100%;aspect-ratio:4/3;min-height:0}}
   .pnlh{margin-top:64px;font-size:22px}
   .pnl{width:100%;border-collapse:collapse;margin-top:18px;font-size:14.5px}
   .pnl th{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:400;text-align:right;padding:10px 14px;border-bottom:1px solid var(--line-2)}
