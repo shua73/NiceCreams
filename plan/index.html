@@ -159,21 +159,22 @@
       <img src="img/oldtruck.jpg" alt="A worn white ice cream truck parked on a residential street, covered in faded novelty-bar decals, a hand-written cash only sign in the window and a generator strapped to the roof" loading="lazy">
       <figcaption>Not us &middot; the ice cream truck as everyone remembers it</figcaption>
     </figure>
-    <div class="answer">
-      <p>Nice Creams is the same convenience with none of that: real Greek frozen yogurt swirled to order, a truck people are proud to be photographed at, card and phone payment at a kiosk, and an app that tells you we are four minutes away.</p>
+    <div class="turn">
+      <p class="tk">The fix</p>
+      <h3>Everything you loved about the ice cream truck.<br><span>Nothing you didn&rsquo;t.</span></h3>
     </div>
     <div class="fixes">
       <figure>
         <img src="img/fix-truck.jpg" alt="The black Nice Creams truck driving down a residential street, with a QR code and the line Download the app, know when we're coming" style="object-position:center 55%">
-        <figcaption><span class="k">Answers 01 and 04</span><span class="t">Know when we&rsquo;re coming</span><span class="d">A truck people are proud to be seen at, and an app that says we are four minutes away.</span></figcaption>
+        <figcaption><span class="k">Fixes 01 + 04</span><span class="t">Made for your feed</span><span class="d">A truck that looks as good as what&rsquo;s in the cup, and an app that pings you when we&rsquo;re four minutes out.</span></figcaption>
       </figure>
       <figure>
         <img src="img/fix-kiosk.jpg" alt="A customer tapping an order on the Nice Creams kiosk mounted beside the service window">
-        <figcaption><span class="k">Answers 02</span><span class="t">Tap, pay, done</span><span class="d">Card and phone payment at the slide-out kiosk, so the window is only for handing over cups.</span></figcaption>
+        <figcaption><span class="k">Fixes 02</span><span class="t">Tap and go</span><span class="d">Card, phone or the app at the slide-out kiosk. Nobody gets turned away for leaving cash at home.</span></figcaption>
       </figure>
       <figure>
         <img src="img/fix-inside.jpg" alt="Inside the truck: a soft-serve machine at the service window, topping rail, ticket printer and a line of neighbors outside" style="object-position:30% center">
-        <figcaption><span class="k">Answers 03</span><span class="t">Swirled to order</span><span class="d">Pulled fresh at the window and finished from the topping rail. Nothing pre-formed, nothing out of a freezer.</span></figcaption>
+        <figcaption><span class="k">Fixes 03</span><span class="t">Swirled to order</span><span class="d">Real Greek frozen yogurt, pulled fresh at the window and finished from the topping rail.</span></figcaption>
       </figure>
     </div>
     <p class="fixnote">Concept renderings</p>
@@ -1002,6 +1003,11 @@
 </script>
 <style>
   /* Spacious edition: same content, more air. */
+  .turn{margin-top:88px;padding-top:44px;border-top:1px solid var(--line)}
+  .turn .tk{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--peach);margin-bottom:14px}
+  .turn h3{font-family:var(--display);font-weight:700;font-size:clamp(28px,3.6vw,42px);line-height:1.12;letter-spacing:-.02em;color:var(--cream);max-width:22ch}
+  .turn h3 span{color:var(--peach)}
+  .fixes{margin-top:36px}
   .fixes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px}
   .fixes figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--ink-2);display:flex;flex-direction:column}
   .fixes img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
