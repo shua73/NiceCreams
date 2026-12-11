@@ -354,16 +354,17 @@
       </figure>
     </div>
 
-    <figure class="band flight">
-      <img src="img/flight.jpg" alt="A flight of four Nice Creams cups in a black carrier: toasted coconut with chocolate and almond, strawberry and raspberry with white chocolate, a&ccedil;a&iacute; with blueberries and blackberries, and pistachio with baklava and pomegranate">
-      <figcaption><span class="t">A flight of four</span><span class="d">One carrier, four journeys, so a table can share and argue about favorites. Pistachio and baklava on the end.</span></figcaption>
-    </figure>
-
-    <div class="flavors">
-      <div><div class="j">Journey &middot; Bright</div><h3>Blood orange, olive oil, sea salt</h3><p>Candied blood orange folded through the tart base, a thread of peppery olive oil, a few flakes of salt. It opens bright, turns silky, and finishes clean.</p></div>
-      <div><div class="j">Journey &middot; Bittersweet</div><h3>Dark chocolate, black cherry, espresso</h3><p>Michigan black cherries cooked down nearly to jam, bittersweet chocolate shaved over the top, a dusting of espresso. A little bitter, mostly indulgent, best eaten slowly.</p></div>
-      <div><div class="j">Journey &middot; Dubai</div><h3>Pistachio, kataifi, milk chocolate</h3><p>Pistachio cream, toasted shredded kataifi for the crackle, milk chocolate shavings. The bar the internet lined up for, rebuilt as a swirl.</p></div>
-      <div><div class="j">Journey &middot; Baklava</div><h3>Halva, tahini, honeyed walnut</h3><p>Crumbled sesame halva, a slow ribbon of tahini caramel, walnut baklava crumble soaked in orange-blossom honey. Rich enough to share, though nobody does.</p></div>
+    <div class="flighthead">
+      <p class="fkick">The flight</p>
+      <h3>Four destinations, one flight.</h3>
+      <p class="fsub">One carrier, four journeys, so a table can share and argue about favorites.</p>
+    </div>
+    <div class="flightwrap">
+      <div class="fimg">
+        <img src="img/flight.jpg" alt="A flight of four Nice Creams cups in a black carrier: toasted coconut with chocolate and almond, strawberry and raspberry with white chocolate, a&ccedil;a&iacute; with blueberries and blackberries, and pistachio with baklava and pomegranate">
+        <span class="mk" style="left:30.0%">1</span><span class="mk" style="left:43.5%">2</span><span class="mk" style="left:56.5%">3</span><span class="mk" style="left:69.8%">4</span>
+      </div>
+      <div class="fboxes"><div class="fb l t"><div class="fk"><span class="n">1</span>Rich</div><h4>Coconut, dark chocolate, salted caramel</h4><p>Toasted coconut and almonds under a slow pour of dark chocolate and caramel. A macaroon on the side.</p></div><div class="fb l b"><div class="fk"><span class="n">2</span>Bright</div><h4>Strawberry, raspberry, white chocolate</h4><p>Fresh berries and freeze-dried raspberry over the tart base, with white chocolate to soften the bite.</p></div><div class="fb r t"><div class="fk"><span class="n">3</span>Deep</div><h4>A&ccedil;a&iacute;, blackberry, honey granola</h4><p>A deep a&ccedil;a&iacute; swirl with blueberries, blackberries and honey granola, finished with mint.</p></div><div class="fb r b"><div class="fk"><span class="n">4</span>Golden</div><h4>Pistachio, baklava, pomegranate</h4><p>Pistachio swirl, chocolate curls, a square of baklava and pomegranate. The one people cross town for.</p></div></div>
     </div>
     <p style="margin-top:20px;font-size:13.5px;color:var(--mute)">Two flavors plus the twist, swirled to order, with a build-your-own topping rail. The menu rotates on what the app says is selling, where.</p>
   </div>
@@ -1003,6 +1004,22 @@
 </script>
 <style>
   /* Spacious edition: same content, more air. */
+  .flighthead{margin-top:64px}
+  .flighthead .fkick{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--peach);margin-bottom:10px}
+  .flighthead h3{font-family:var(--display);font-weight:700;font-size:clamp(24px,3vw,34px);letter-spacing:-.02em;line-height:1.15}
+  .flighthead .fsub{margin-top:8px;color:var(--cream-dim);font-size:15px}
+  .flightwrap{position:relative;margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--ink-2)}
+  .fimg{position:relative}
+  .fimg img{width:100%;aspect-ratio:2000/597;object-fit:cover;display:block}
+  .fimg .mk{position:absolute;top:63.5%;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:var(--peach);color:var(--ink);font-family:var(--mono);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px rgba(11,11,12,.55),0 6px 16px rgba(0,0,0,.35)}
+  .fboxes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-top:1px solid var(--line)}
+  .fb{background:var(--ink-2);padding:22px 22px 24px}
+  .fb .fk{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--aegean);margin-bottom:8px}
+  .fb .fk .n{width:20px;height:20px;border-radius:50%;background:var(--peach);color:var(--ink);font-size:10.5px;letter-spacing:0;display:inline-flex;align-items:center;justify-content:center;font-weight:600}
+  .fb h4{font-family:var(--display);font-weight:600;font-size:17px;line-height:1.25;color:var(--cream);margin:0 0 6px}
+  .fb p{font-size:14px;line-height:1.55;color:var(--cream-dim);margin:0}
+  @media (max-width:1000px){.fboxes{grid-template-columns:repeat(2,minmax(0,1fr))}.fimg .mk{width:24px;height:24px;font-size:11px}}
+  @media (max-width:560px){.fboxes{grid-template-columns:1fr}}
   .turn{margin-top:88px;padding-top:44px;border-top:1px solid var(--line)}
   .turn .tk{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--peach);margin-bottom:14px}
   .turn h3{font-family:var(--display);font-weight:700;font-size:clamp(22px,8.6vw,46px);line-height:1.12;letter-spacing:-.02em;color:var(--cream)}
